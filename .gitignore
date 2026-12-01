@@ -1,0 +1,24 @@
+.DS_Store
+__pycache__/
+
+# third-party reference videos and their extracted media
+*Prism*.mp4
+analysis/
+ref2/
+
+# heavy or regenerable build outputs
+previz/out/
+previz/out_v5/frames/
+previz/out_v5/mix.wav
+previz/out_v5/board/animatic.mp4
+previz/out_v5/*.jpg
+
+# sources and environments
+previz/assets_src/
+previz/web/node_modules/
+previz/audio/.venv/
+previz/audio/lines/
+previz/audio/lines_v5/
+
+# music: download separately (see README)
+previz/audio/music_src/

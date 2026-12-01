@@ -1,0 +1,163 @@
+[
+  {
+    "id": "L01",
+    "character": "FOUNDER",
+    "text": "There's a lot you hear after you raise.",
+    "file": "lines_v5/L01.wav",
+    "duration": 2.375
+  },
+  {
+    "id": "L02",
+    "character": "INVESTOR",
+    "text": "Congrats on the round!",
+    "file": "lines_v5/L02.wav",
+    "duration": 1.499
+  },
+  {
+    "id": "L03",
+    "character": "BOARD",
+    "text": "We need ten engineers by March.",
+    "file": "lines_v5/L03.wav",
+    "duration": 2.499
+  },
+  {
+    "id": "L04",
+    "character": "CAND1",
+    "text": "I'm basically a 10x.",
+    "file": "lines_v5/L04.wav",
+    "duration": 1.638
+  },
+  {
+    "id": "L05",
+    "character": "CAND2",
+    "text": "Ninety days notice. Buyout's on you?",
+    "file": "lines_v5/L05.wav",
+    "duration": 2.251
+  },
+  {
+    "id": "L06",
+    "character": "CAND3",
+    "text": "Let me check with my counter-offer.",
+    "file": "lines_v5/L06.wav",
+    "duration": 2.132
+  },
+  {
+    "id": "L07",
+    "character": "FOUNDER",
+    "text": "But there's one thing every founder says.",
+    "file": "lines_v5/L07.wav",
+    "duration": 2.388
+  },
+  {
+    "id": "L08",
+    "character": "FOUNDER",
+    "text": "I just need the right people.",
+    "file": "lines_v5/L08.wav",
+    "duration": 1.738
+  },
+  {
+    "id": "L09",
+    "character": "FOUNDER",
+    "text": "Some founders drown in resumes.",
+    "file": "lines_v5/L09.wav",
+    "duration": 2.098
+  },
+  {
+    "id": "L10",
+    "character": "FOUNDER",
+    "text": "Some take forty calls a week.",
+    "file": "lines_v5/L10.wav",
+    "duration": 1.95
+  },
+  {
+    "id": "L11",
+    "character": "FOUNDER",
+    "text": "Everyone raises for ten. Then stalls at one.",
+    "file": "lines_v5/L11.wav",
+    "duration": 4.384
+  },
+  {
+    "id": "L12",
+    "character": "FOUNDER",
+    "text": "Okay. Enough of this.",
+    "file": "lines_v5/L12.wav",
+    "duration": 1.413
+  },
+  {
+    "id": "L13",
+    "character": "FOUNDER",
+    "text": "That's why there's mylynk.",
+    "file": "lines_v5/L13.wav",
+    "duration": 1.632
+  },
+  {
+    "id": "L14",
+    "character": "FOUNDER",
+    "text": "Now you might ask, what's mylynk? I'll let Lynk answer.",
+    "file": "lines_v5/L14.wav",
+    "duration": 4.64
+  },
+  {
+    "id": "L15",
+    "character": "LYNK",
+    "text": "Tell me who you need. I'll call every candidate.",
+    "file": "lines_v5/L15.wav",
+    "duration": 2.459
+  },
+  {
+    "id": "L16",
+    "character": "LYNK",
+    "text": "Walk me through the outage you fixed.",
+    "file": "lines_v5/L16.wav",
+    "duration": 1.686
+  },
+  {
+    "id": "L17",
+    "character": "CAND1",
+    "text": "The... which outage?",
+    "file": "lines_v5/L17.wav",
+    "duration": 2.408
+  },
+  {
+    "id": "L18",
+    "character": "FOUNDER",
+    "text": "Wait. You called them?",
+    "file": "lines_v5/L18.wav",
+    "duration": 1.302
+  },
+  {
+    "id": "L19",
+    "character": "LYNK",
+    "text": "Then I write down what held up.",
+    "file": "lines_v5/L19.wav",
+    "duration": 1.506
+  },
+  {
+    "id": "L20",
+    "character": "FOUNDER",
+    "text": "Resumes. Referrals. Intros. Checked.",
+    "file": "lines_v5/L20.wav",
+    "duration": 3.902
+  },
+  {
+    "id": "L21",
+    "character": "FOUNDER",
+    "text": "But can I trust it?",
+    "file": "lines_v5/L21.wav",
+    "duration": 1.497
+  },
+  {
+    "id": "L22",
+    "character": "LYNK",
+    "text": "Would we put a claim in an ad we hadn't checked?",
+    "file": "lines_v5/L22.wav",
+    "duration": 2.202
+  },
+  {
+    "id": "L23",
+    "character": "FOUNDER",
+    "text": "mylynk. Hire what holds up.",
+    "file": "lines_v5/L23.wav",
+    "duration": 1.709
+  }
+]

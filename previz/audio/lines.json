@@ -1,0 +1,163 @@
+[
+  {
+    "id": "L01",
+    "character": "INVESTOR",
+    "text": "Congrats on the round!",
+    "file": "lines/L01.wav",
+    "duration": 1.499
+  },
+  {
+    "id": "L02",
+    "character": "INVESTOR",
+    "text": "So... what's the hiring plan?",
+    "file": "lines/L02.wav",
+    "duration": 1.621
+  },
+  {
+    "id": "L03",
+    "character": "CAND1",
+    "text": "I'm basically a 10x.",
+    "file": "lines/L03.wav",
+    "duration": 1.637
+  },
+  {
+    "id": "L04",
+    "character": "CAND2",
+    "text": "Can I join in 90 days? Buyout's on you, na?",
+    "file": "lines/L04.wav",
+    "duration": 2.948
+  },
+  {
+    "id": "L05",
+    "character": "CAND3",
+    "text": "I was leading the team.",
+    "file": "lines/L05.wav",
+    "duration": 2.122
+  },
+  {
+    "id": "L06",
+    "character": "CAND4",
+    "text": "Let me get back after the counter-offer.",
+    "file": "lines/L06.wav",
+    "duration": 2.357
+  },
+  {
+    "id": "L07",
+    "character": "FOUNDER",
+    "text": "But there's one thing every founder says.",
+    "file": "lines/L07.wav",
+    "duration": 2.473
+  },
+  {
+    "id": "L08",
+    "character": "FOUNDER",
+    "text": "I just need the right people.",
+    "file": "lines/L08.wav",
+    "duration": 1.819
+  },
+  {
+    "id": "L09",
+    "character": "FOUNDER",
+    "text": "Hundreds of profiles.",
+    "file": "lines/L09.wav",
+    "duration": 1.601
+  },
+  {
+    "id": "L10",
+    "character": "FOUNDER",
+    "text": "Every one of them \"scaled\" something.",
+    "file": "lines/L10.wav",
+    "duration": 2.15
+  },
+  {
+    "id": "L11",
+    "character": "FOUNDER",
+    "text": "You read everything. Take every call. Still... no one who can build it.",
+    "file": "lines/L11.wav",
+    "duration": 6.999
+  },
+  {
+    "id": "L12",
+    "character": "FOUNDER",
+    "text": "Everyone raises for ten. Most stall at one.",
+    "file": "lines/L12.wav",
+    "duration": 3.049
+  },
+  {
+    "id": "L13",
+    "character": "FOUNDER",
+    "text": "Enough of this. That's why there's mylynk.ai.",
+    "file": "lines/L13.wav",
+    "duration": 2.953
+  },
+  {
+    "id": "L14",
+    "character": "FOUNDER",
+    "text": "...What's a mylynk?",
+    "file": "lines/L14.wav",
+    "duration": 1.29
+  },
+  {
+    "id": "L15",
+    "character": "FOUNDER",
+    "text": "I'll let Lynk answer.",
+    "file": "lines/L15.wav",
+    "duration": 1.501
+  },
+  {
+    "id": "L16",
+    "character": "FOUNDER",
+    "text": "Lynk reads every profile against your brief.",
+    "file": "lines/L16.wav",
+    "duration": 2.96
+  },
+  {
+    "id": "L17",
+    "character": "FOUNDER",
+    "text": "Interviews the best on a call...",
+    "file": "lines/L17.wav",
+    "duration": 2.056
+  },
+  {
+    "id": "L18",
+    "character": "FOUNDER",
+    "text": "Wait. You called them?",
+    "file": "lines/L18.wav",
+    "duration": 1.389
+  },
+  {
+    "id": "L19",
+    "character": "FOUNDER",
+    "text": "...and writes down what held up.",
+    "file": "lines/L19.wav",
+    "duration": 1.884
+  },
+  {
+    "id": "L20",
+    "character": "FOUNDER",
+    "text": "You only meet the ones who hold up.",
+    "file": "lines/L20.wav",
+    "duration": 2.154
+  },
+  {
+    "id": "L21",
+    "character": "FOUNDER",
+    "text": "But can I trust it?",
+    "file": "lines/L21.wav",
+    "duration": 1.527
+  },
+  {
+    "id": "L22",
+    "character": "FOUNDER",
+    "text": "Every claim in this ad held up. We checked.",
+    "file": "lines/L22.wav",
+    "duration": 2.717
+  },
+  {
+    "id": "L23",
+    "character": "FOUNDER",
+    "text": "mylynk.ai. Now go build ten.",
+    "file": "lines/L23.wav",
+    "duration": 2.722
+  }
+]

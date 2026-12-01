@@ -1,0 +1,503 @@
+{
+ "total": 55.59999999999999,
+ "shots": [
+  {
+   "id": "S01",
+   "key": 0.9,
+   "title": "Cold open: gallery builds",
+   "framing": "Zoom gallery, screen",
+   "action": "Six tiles pop in, Lynk self-view blinks, title super",
+   "method": "UI + COMP",
+   "beat": "A \u00b7 Cold open",
+   "start": 0,
+   "end": 2.6,
+   "dur": 2.6
+  },
+  {
+   "id": "S02",
+   "title": "\u201cCongrats on the round!\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Investor beams",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 2.6,
+   "end": 4,
+   "dur": 1.4
+  },
+  {
+   "id": "S03",
+   "title": "\u201cWe need ten engineers by March.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Board member, unsmiling, suit",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 4,
+   "end": 6.5,
+   "dur": 2.5
+  },
+  {
+   "id": "S04",
+   "title": "\u201cI\u2019m basically a 10x.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Cocky candidate under neon, gaming chair",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 6.5,
+   "end": 8.2,
+   "dur": 1.7
+  },
+  {
+   "id": "S05",
+   "title": "\u201cNinety days notice.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Candidate in a home kitchen",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 8.2,
+   "end": 10.6,
+   "dur": 2.4
+  },
+  {
+   "id": "S06",
+   "title": "\u201c\u2026my counter-offer.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Candidate with a packed bag",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 10.6,
+   "end": 13.3,
+   "dur": 2.7
+  },
+  {
+   "id": "S07",
+   "key": 0.85,
+   "title": "Collapse to the founder",
+   "framing": "Zoom gallery \u2192 founder tile",
+   "action": "Gallery collapses to the founder; line to the lens",
+   "method": "GEN (webcam)",
+   "beat": "B \u00b7 The turn",
+   "start": 13.3,
+   "end": 17.4,
+   "dur": 4.1
+  },
+  {
+   "id": "S08",
+   "key": 0.9,
+   "title": "\u201cSome founders drown in resumes.\u201d",
+   "framing": "W, black void, slow push",
+   "action": "Founder buried by falling resumes",
+   "method": "GEN / COMP",
+   "beat": "C \u00b7 Escalation",
+   "start": 17.4,
+   "end": 19.799999999999997,
+   "dur": 2.4
+  },
+  {
+   "id": "S09",
+   "key": 0.9,
+   "title": "\u201cSome take forty calls a week.\u201d",
+   "framing": "Zoom grid, screen",
+   "action": "Founder tile shrinks as the grid splits 4 \u2192 16 \u2192 64",
+   "method": "UI + COMP",
+   "beat": "C \u00b7 Escalation",
+   "start": 19.799999999999997,
+   "end": 21.799999999999997,
+   "dur": 2
+  },
+  {
+   "id": "S10",
+   "title": "\u201cEveryone raises for ten. Then stalls at one.\u201d",
+   "framing": "CU whiteboard, slow push",
+   "action": "ARR line toward $10M droops under sticky-note hires, flattens at $1M",
+   "method": "COMP / 2D anim",
+   "beat": "C \u00b7 Escalation",
+   "start": 21.799999999999997,
+   "end": 25.4,
+   "dur": 3.6
+  },
+  {
+   "id": "S11",
+   "key": 0.85,
+   "title": "Thesis",
+   "framing": "Hold on the flat line",
+   "action": "Silence. The thesis super.",
+   "method": "COMP",
+   "beat": "C \u00b7 Escalation",
+   "start": 25.4,
+   "end": 27.4,
+   "dur": 2
+  },
+  {
+   "id": "S12",
+   "title": "\u201cOkay. Enough of this.\u201d",
+   "framing": "MCU frontal",
+   "action": "Founder sits up, shuts the laptop lid halfway",
+   "method": "GEN",
+   "beat": "C \u00b7 Escalation",
+   "start": 27.4,
+   "end": 28.9,
+   "dur": 1.5
+  },
+  {
+   "id": "S13",
+   "key": 0.75,
+   "title": "Lynk drops in",
+   "framing": "CU, desk level",
+   "action": "Lynk drops onto the desk, squashes, blinks up at the founder",
+   "method": "3D + plate",
+   "beat": "D \u00b7 What\u2019s mylynk?",
+   "start": 28.9,
+   "end": 30.599999999999998,
+   "dur": 1.7
+  },
+  {
+   "id": "S14",
+   "title": "\u201cWhat\u2019s mylynk? I\u2019ll let Lynk answer.\u201d",
+   "framing": "OTS from behind Lynk, on founder",
+   "action": "Founder squints at the blob",
+   "method": "GEN",
+   "beat": "D \u00b7 What\u2019s mylynk?",
+   "start": 30.599999999999998,
+   "end": 34.099999999999994,
+   "dur": 3.5
+  },
+  {
+   "id": "S15",
+   "key": 0.6,
+   "title": "Lynk, the presenter",
+   "framing": "White studio, MS",
+   "action": "Lynk centred in a white cyc, talking to camera",
+   "method": "3D",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 34.099999999999994,
+   "end": 36.89999999999999,
+   "dur": 2.8
+  },
+  {
+   "id": "S16",
+   "key": 0.5,
+   "title": "Lynk calls the 10x",
+   "framing": "Split screen: Lynk | candidate",
+   "action": "Lynk asks about the outage on his resume",
+   "method": "UI + GEN",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 36.89999999999999,
+   "end": 38.69999999999999,
+   "dur": 1.8
+  },
+  {
+   "id": "S17",
+   "key": 0.7,
+   "title": "\u201cThe\u2026 which outage?\u201d",
+   "framing": "Zoom speaker view",
+   "action": "The 10x freezes; tiny sweat, no answer",
+   "method": "GEN (webcam)",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 38.69999999999999,
+   "end": 40.59999999999999,
+   "dur": 1.9
+  },
+  {
+   "id": "S18",
+   "title": "\u201cWait. You called them?\u201d",
+   "framing": "MCU frontal, Lynk in foreground",
+   "action": "Founder leans in; Lynk blinks",
+   "method": "GEN",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 40.59999999999999,
+   "end": 42.399999999999984,
+   "dur": 1.8
+  },
+  {
+   "id": "S19",
+   "key": 0.97,
+   "title": "The report writes itself",
+   "framing": "Screen, report card",
+   "action": "Claim \u2192 What held up (red) \u2192 Still open",
+   "method": "UI",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 42.399999999999984,
+   "end": 44.499999999999986,
+   "dur": 2.1
+  },
+  {
+   "id": "S20",
+   "key": 0.55,
+   "title": "Signature montage: the stamp",
+   "framing": "Screen, cards slide past",
+   "action": "Held up \u2713 / \u2717 stamps land on a resume, a referral, LinkedIn, an intro email, a Zoom tile; accelerating",
+   "method": "UI",
+   "beat": "F \u00b7 Signature montage",
+   "start": 44.499999999999986,
+   "end": 48.79999999999998,
+   "dur": 4.3
+  },
+  {
+   "id": "S21",
+   "title": "\u201cBut can I trust it?\u201d",
+   "framing": "MCU frontal",
+   "action": "Founder, deadpan, to Lynk",
+   "method": "GEN",
+   "beat": "G \u00b7 Meta button",
+   "start": 48.79999999999998,
+   "end": 49.999999999999986,
+   "dur": 1.2
+  },
+  {
+   "id": "S22",
+   "key": 0.8,
+   "title": "\u201cWould we put a claim in an ad we hadn\u2019t checked?\u201d",
+   "framing": "CU Lynk on desk",
+   "action": "Lynk answers, deadpan; super lands",
+   "method": "3D + COMP",
+   "beat": "G \u00b7 Meta button",
+   "start": 49.999999999999986,
+   "end": 52.399999999999984,
+   "dur": 2.4
+  },
+  {
+   "id": "S23",
+   "key": 0.85,
+   "title": "End card",
+   "framing": "W, slow push",
+   "action": "Founder pulls the laptop in and gets to work; wordmark + tagline; Lynk blinks once",
+   "method": "GEN + COMP",
+   "beat": "H \u00b7 End",
+   "start": 52.399999999999984,
+   "end": 55.59999999999999,
+   "dur": 3.2
+  }
+ ],
+ "cues": [
+  {
+   "id": "L01",
+   "shot": "S01",
+   "start": 0.2,
+   "who": "VO",
+   "text": "There\u2019s a lot you hear after you raise.",
+   "dur": 1.73
+  },
+  {
+   "id": "L02",
+   "shot": "S02",
+   "start": 2.65,
+   "who": "PRIYA",
+   "text": "Congrats on the round!",
+   "dur": 1.174
+  },
+  {
+   "id": "L03",
+   "shot": "S03",
+   "start": 4.05,
+   "who": "MR MEHTA",
+   "text": "We need ten engineers by March.",
+   "dur": 2.216
+  },
+  {
+   "id": "L04",
+   "shot": "S04",
+   "start": 6.55,
+   "who": "ROHAN",
+   "text": "I\u2019m basically a 10x.",
+   "dur": 1.537
+  },
+  {
+   "id": "L05",
+   "shot": "S05",
+   "start": 8.25,
+   "who": "ANANYA",
+   "text": "Ninety days notice. Buyout\u2019s on you?",
+   "dur": 2.229
+  },
+  {
+   "id": "L06",
+   "shot": "S06",
+   "start": 10.65,
+   "who": "KABIR",
+   "text": "Let me check with my counter-offer.",
+   "dur": 2.586
+  },
+  {
+   "id": "L07",
+   "shot": "S07",
+   "start": 13.4,
+   "who": "VO",
+   "text": "But there\u2019s one thing every founder says.",
+   "dur": 2.099
+  },
+  {
+   "id": "L08",
+   "shot": "S07",
+   "start": 15.700000000000001,
+   "who": "FOUNDER",
+   "text": "I just need the right people.",
+   "dur": 1.388
+  },
+  {
+   "id": "L09",
+   "shot": "S08",
+   "start": 17.5,
+   "who": "VO",
+   "text": "Some founders drown in resumes.",
+   "dur": 2.224
+  },
+  {
+   "id": "L10",
+   "shot": "S09",
+   "start": 19.9,
+   "who": "VO",
+   "text": "Some take forty calls a week.",
+   "dur": 1.764
+  },
+  {
+   "id": "L11",
+   "shot": "S10",
+   "start": 21.949999999999996,
+   "who": "VO",
+   "text": "Everyone raises for ten. Then stalls at one.",
+   "dur": 3.174
+  },
+  {
+   "id": "L12",
+   "shot": "S12",
+   "start": 27.5,
+   "who": "FOUNDER",
+   "text": "Okay. Enough of this.",
+   "dur": 1.323
+  },
+  {
+   "id": "L13",
+   "shot": "S13",
+   "start": 29.049999999999997,
+   "who": "VO",
+   "text": "That\u2019s why there\u2019s mylynk.",
+   "dur": 1.315
+  },
+  {
+   "id": "L14",
+   "shot": "S14",
+   "start": 30.7,
+   "who": "VO",
+   "text": "Now you might ask, what\u2019s mylynk? I\u2019ll let Lynk answer.",
+   "dur": 3.171
+  },
+  {
+   "id": "L15",
+   "shot": "S15",
+   "start": 34.199999999999996,
+   "who": "LYNK",
+   "text": "Tell me who you need. I\u2019ll call every candidate.",
+   "dur": 2.655
+  },
+  {
+   "id": "L16",
+   "shot": "S16",
+   "start": 36.99999999999999,
+   "who": "LYNK",
+   "text": "Walk me through the outage you fixed.",
+   "dur": 1.605
+  },
+  {
+   "id": "L17",
+   "shot": "S17",
+   "start": 38.749999999999986,
+   "who": "ROHAN",
+   "text": "The\u2026 which outage?",
+   "dur": 1.668
+  },
+  {
+   "id": "L18",
+   "shot": "S18",
+   "start": 40.649999999999984,
+   "who": "FOUNDER",
+   "text": "Wait. You called them?",
+   "dur": 1.683
+  },
+  {
+   "id": "L19",
+   "shot": "S19",
+   "start": 42.899999999999984,
+   "who": "LYNK",
+   "text": "Then I write down what held up.",
+   "dur": 1.643
+  },
+  {
+   "id": "L20",
+   "shot": "S20",
+   "start": 44.69999999999999,
+   "who": "VO",
+   "text": "Resumes. Referrals. Intros. Checked.",
+   "dur": 3.39
+  },
+  {
+   "id": "L21",
+   "shot": "S21",
+   "start": 48.84999999999998,
+   "who": "FOUNDER",
+   "text": "But can I trust it?",
+   "dur": 0.992
+  },
+  {
+   "id": "L22",
+   "shot": "S22",
+   "start": 50.19999999999999,
+   "who": "LYNK",
+   "text": "Would we put a claim in an ad we hadn\u2019t checked?",
+   "dur": 2.061
+  },
+  {
+   "id": "L23",
+   "shot": "S23",
+   "start": 52.999999999999986,
+   "who": "VO",
+   "text": "mylynk. Hire what holds up.",
+   "dur": 2.09
+  }
+ ],
+ "sfx": [
+  {
+   "sfx": "blip",
+   "start": 1.15
+  },
+  {
+   "sfx": "blip",
+   "start": 29.9
+  },
+  {
+   "sfx": "blip",
+   "start": 41.59999999999999
+  },
+  {
+   "sfx": "blip",
+   "start": 52.249999999999986
+  },
+  {
+   "sfx": "blip",
+   "start": 54.59999999999999
+  },
+  {
+   "sfx": "stamp",
+   "start": 44.68999999999998
+  },
+  {
+   "sfx": "stamp",
+   "start": 45.539999999999985
+  },
+  {
+   "sfx": "stamp",
+   "start": 46.23699999999999
+  },
+  {
+   "sfx": "stamp",
+   "start": 46.80853999999999
+  },
+  {
+   "sfx": "stamp",
+   "start": 47.27720279999998
+  },
+  {
+   "sfx": "stamp",
+   "start": 47.697202799999985
+  }
+ ]
+}

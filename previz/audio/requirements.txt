@@ -1,0 +1,5 @@
+# Python 3.12, Apple silicon (MLX). Used by make_vo_v6.py and tools/lipsync.py.
+mlx-audio==0.6.9
+misaki[en]==0.9.4
+soundfile==0.14.0
+numpy
