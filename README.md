@@ -2,11 +2,11 @@
 
 Script development and a code-rendered previz for the mylynk.ai launch film: a sub-60-second spot for funded Indian founders trying to scale from $1M to $10M ARR.
 
-The current cut is **script v5**, 23 shots at **55.6 s**. It takes its structure from the OSlash launch video and uses Prism only as a tone reference.
+The current cut is **script v6**, 25 shots at **53.8 s** (played at 1.2×). It takes its structure from the OSlash launch video and uses Prism only as a tone reference.
 
 No image or video generation models are used anywhere. Every frame is rendered from code. Every voice comes from a text-to-speech model running on the local machine.
 
-![storyboard keyframes](previz/out_v5/board/keys/S01.jpg)
+![storyboard keyframes](previz/out_v6/board/keys/S01.jpg)
 
 ## What's in here
 
@@ -15,11 +15,12 @@ No image or video generation models are used anywhere. Every frame is rendered f
 | `breakdown.md` | Frame-by-frame breakdown of the Prism reference: transcript, shot list, mylynk brand notes |
 | `ref2-oslash-breakdown.md` | The same breakdown for the OSlash launch video |
 | `script-v2.md` … `script-v4.md` | Earlier script iterations and critique, kept unchanged |
-| `script-v5.md` | **Current script.** OSlash structure, beats A–H, 23 shots |
+| `script-v5.md` | Previous script (OSlash structure, beats A–H) |
+| `script-v6.md` | **Current script.** v5 with a callback ending and stinger, 25 shots |
 | `brand/` | mylynk logo and site screenshots used for UI styling |
 | `previz/` | The previz pipeline: three.js scenes, rigged avatars, TTS voices, lip-sync, mix |
-| `previz/out_v5/mylynk_previz_v5_animatic.mp4` | Latest animatic (55.6 s, burnt-in shot IDs and subtitles) |
-| `previz/out_v5/board/index.html` | Storyboard sheet: keyframe per shot with framing, action and VO |
+| `previz/out_v6/mylynk_previz_v6_animatic.mp4` | Latest animatic (53.8 s, burnt-in shot IDs and subtitles) |
+| `previz/out_v6/board/index.html` | Storyboard sheet: keyframe per shot with framing, action and VO |
 
 `WORKFLOW.md` explains how the previz is built and how to re-run or change it.
 
@@ -46,13 +47,13 @@ Build the animatic:
 cd previz
 audio/.venv/bin/python audio/make_vo_v6.py     # voices -> audio/lines_v6/*.wav (already committed)
 audio/.venv/bin/python tools/lipsync.py        # visemes -> web/assets/lipsync.json (already committed)
-python3 render.py keyframes                    # out_v5/keys/S01..S23.jpg + out_v5/timeline.json
-python3 render.py frames 24 --burnin           # out_v5/frames/f_00000.jpg ...
-python3 build_audio.py                         # out_v5/mix.wav (VO + SFX + ducked music)
-ffmpeg -y -framerate 24 -i out_v5/frames/f_%05d.jpg -i out_v5/mix.wav \
+python3 render.py keyframes                    # out_v6/keys/S01..S23.jpg + out_v6/timeline.json
+python3 render.py frames 24 --burnin           # out_v6/frames/f_00000.jpg ...
+python3 build_audio.py                         # out_v6/mix.wav (VO + SFX + ducked music)
+ffmpeg -y -framerate 24 -i out_v6/frames/f_%05d.jpg -i out_v6/mix.wav \
   -c:v libx264 -pix_fmt yuv420p -crf 20 -c:a aac -b:a 192k -shortest -movflags +faststart \
-  out_v5/mylynk_previz_v5_animatic.mp4
-python3 build_board.py                         # out_v5/board/index.html
+  out_v6/mylynk_previz_v6_animatic.mp4
+python3 build_board.py                         # out_v6/board/index.html
 ```
 
 The voices and lip-sync data are committed, so you can skip the first two steps unless you change a line.

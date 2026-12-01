@@ -15,7 +15,7 @@ from misaki import en
 ROOT = Path(__file__).resolve().parent.parent
 AUD = ROOT / "audio"
 LINES = json.loads((AUD / "lines_v6.json").read_text())
-TEMPO, FPS = 1.0, 24
+TEMPO, FPS = 1.2, 24
 VIS = ['Sil', 'PP', 'FF', 'TH', 'DD', 'KK', 'CH', 'SS', 'nn', 'RR', 'aa', 'E', 'I', 'O', 'U']
 MAP = {}
 for chars, v in [('pbm', 'PP'), ('fv', 'FF'), ('θð', 'TH'), ('td', 'DD'), ('kgŋ', 'KK'), ('ʧʤʃʒ', 'CH'),

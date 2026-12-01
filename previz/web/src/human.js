@@ -7,6 +7,7 @@
  * rotations exactly, whatever the rig's own bone axes are.
  */
 import * as THREE from 'three';
+import { delta as moDelta, CLIPS as MO } from './mocap.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { POSES } from './lib.js';
@@ -113,8 +114,32 @@ export function makeHuman(o) {
   };
 
   const person = { root, J, model, kind: 'human', mats: {}, extras: {} };
+  const ph = (o.url || '').length * 1.37 + (o.height || 1) * 5.1;  // per-character phase
+  // additive mocap: idle clip blended with a talking-gesture clip by person.talk (0..1, set by main.js)
+  const seated = (p) => p.hipsY < 0.8;
+  const MQ = new THREE.Quaternion(), MQ2 = new THREE.Quaternion(), MI = new THREE.Quaternion(), MA = new THREE.Quaternion();
+  const applyMocap = (p) => {
+    const t = (p.moT ?? IDLE.t) + ph * 7, talk = p.moTalk ?? person.talk ?? 0, sit = seated(p);
+    const idle = sit ? 'sitIdle' : 'idle';
+    for (const k of ['hips', 'spine', 'spine1', 'spine2', 'neck', 'head', 'lSh', 'rSh', 'lEl', 'rEl']) {
+      const b = J[k]; if (!b) continue;
+      const arm = k[1] === 'S' || k[1] === 'E';
+      let w = k === 'hips' ? (sit ? 0 : 0.5) : arm ? (sit ? 0.08 : 0.45) : sit ? 0.45 : 0.9;
+      if (!moDelta(idle, k, t, MQ)) continue;
+      if (talk > 0 && moDelta('talk', k, t * 0.9 + 3, MQ2)) { MQ.slerp(MQ2, talk); if (arm) w = lerpW(w, sit ? 0.35 : 0.8, talk); }
+      MA.identity().slerp(MQ, w * (p.moW ?? 1));
+      const Qc = rest[k].Qc; MI.copy(Qc).invert();
+      b.quaternion.multiply(MI.multiply(MA).multiply(Qc));
+    }
+  };
+  const lerpW = (a, b, t) => a + (b - a) * t;
   person.pose = (p) => {
     const Z0 = POSES.stand; p = { ...Z0, ...p };
+    if (!p.noIdle && !Object.keys(MO).length) {  // fallback living layer when no mocap is loaded
+      const t = IDLE.t + ph, br = Math.sin(t * 2 * Math.PI / 3.6);
+      p.spineRx += br * 0.014; p.neckRx -= br * 0.006;
+      p.headRy += Math.sin(t * 0.57 + 2) * 0.035; p.headRx += Math.sin(t * 0.73 + 0.5) * 0.02;
+    }
     // hips height: move hips bone by the world-space delta
     const dy = (p.hipsY - 0.95) * (hipsH / 0.95);
     J.hips.position.copy(rest.hips.P);
@@ -134,25 +159,30 @@ export function makeHuman(o) {
     setJ('lHip', p.lHip, 0, p.lHipZ); setJ('rHip', p.rHip, 0, p.rHipZ);
     setJ('lKn', p.lKn, 0, 0); setJ('rKn', p.rKn, 0, 0);
     if (J.jaw && rest.jaw) setJ('jaw', p.jaw || 0, 0, 0);
+    if (!p.noIdle && Object.keys(MO).length) applyMocap(p);
     root.updateMatrixWorld(true);
   };
   // face: viseme + jaw + blink morph targets (Rocketbox *_facial rigs)
   const faces = []; model.traverse((m) => { if (m.isMesh && m.morphTargetDictionary && 'AA_VI_10_aa' in m.morphTargetDictionary) faces.push(m); });
-  person.setFace = (frame, vis, blink = 0) => {
+  person.setFace = (frame, vis, blink = 0, expr = null) => {
     for (const m of faces) {
       const d = m.morphTargetDictionary, inf = m.morphTargetInfluences;
       inf.fill(0);
+      if (expr) for (const k in expr) { const i = d[k]; if (i !== undefined) inf[i] = Math.min(1, expr[k]); }
       if (frame) {
         const jaw = frame[frame.length - 1];
         for (const [j, w] of frame.slice(0, -1)) { const k = d[vis[j]]; if (k !== undefined) inf[k] = w; }
         if (d.AK_25_JawOpen !== undefined) inf[d.AK_25_JawOpen] = jaw * 0.55;
       }
-      if (blink && d.AK_09_EyeBlinkLeft !== undefined) { inf[d.AK_09_EyeBlinkLeft] = blink; inf[d.AK_10_EyeBlinkRight] = blink; }
+      if (blink && d.AK_09_EyeBlinkLeft !== undefined) { inf[d.AK_09_EyeBlinkLeft] = Math.max(inf[d.AK_09_EyeBlinkLeft], blink); inf[d.AK_10_EyeBlinkRight] = Math.max(inf[d.AK_10_EyeBlinkRight], blink); }
     }
   };
   person.pose(POSES.stand);
   return person;
 }
+
+/* global clock for the idle layer (story time), set per frame by main.js */
+export const IDLE = { t: 0 };
 
 /* cast -> converted Rocketbox avatar (MIT, github.com/microsoft/Microsoft-Rocketbox) */
 const A = (name, height, extra = {}) => ({ url: `./assets/humans/${name}.glb`, height, ...extra });

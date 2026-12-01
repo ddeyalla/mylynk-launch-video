@@ -14,12 +14,14 @@ export const CAST = {
 };
 
 /* ---------------- shot durations (single source of timing) ---------------- */
+// Story-time durations at 1x. Playback runs SPEED times faster: shot fns still see story time.
+export const SPEED = 1.2;
 export const DUR = {
   S01: 2.6, S02: 1.4, S03: 2.5, S04: 1.7, S05: 2.4, S06: 2.7, S07: 4.1,
   S08: 2.4, S09: 2.0, S10: 3.6, S11: 2.0, S12: 1.5,
   S13: 1.7, S14: 3.5,
   S15: 2.8, S16: 1.8, S17: 1.9, S18: 1.8, S19: 2.1,
-  S20: 4.3, S21: 1.2, S22: 2.4, S23: 3.2,
+  S20: 4.3, S21: 2.3, S22: 4.1, S23: 3.2, S24: 3.4, S25: 2.7,
 };
 
 /* ---------------- helpers ---------------- */
@@ -74,11 +76,11 @@ const C = {
   board: [[0.25, 1.62, -0.85], [0.25, 1.62, -2.95], 34],
 };
 
-/* ---------------- shots (script v5) ---------------- */
+/* ---------------- shots (script v6) ---------------- */
 const SH = [];
 const add = (id, meta, fn) => SH.push({ id, ...meta, fn });
 const lynkTalk = (F) => (F.speak.lynk ? F.speak.lynk.env * 0.13 : 0);
-const BA = 'A · Cold open', BB = 'B · The turn', BC = 'C · Escalation', BD = 'D · What’s mylynk?', BE = 'E · Lynk explains', BF = 'F · Signature montage', BG = 'G · Meta button', BH = 'H · End';
+const BA = 'A · Cold open', BB = 'B · The turn', BC = 'C · Escalation', BD = 'D · What’s mylynk?', BE = 'E · Lynk explains', BF = 'F · Signature montage', BG = 'G · Callback', BH = 'H · The rise', BI = 'I · End + stinger';
 
 add('S01', { key: 0.9, title: 'Cold open: gallery builds', framing: 'Zoom gallery, screen', action: 'Six tiles pop in, Lynk self-view blinks, title super', method: 'UI + COMP', beat: BA }, (lt, d, F) => {
   F.clear = '#111';
@@ -222,33 +224,48 @@ add('S20', { key: 0.55, title: 'Signature montage: the stamp', framing: 'Screen,
   });
   F.html += h;
 });
-add('S21', { title: '“But can I trust it?”', framing: 'MCU frontal', action: 'Founder, deadpan, to Lynk', method: 'GEN', beat: BG }, (lt, d, F) => {
-  const O = F.O; O.setLight('warm'); O.founder.pose({ ...POSES.sit, headRx: 0.18, headRy: 0.25, headRz: -0.06 });
-  F.cam(...C.mcu); F.render('office'); F.grade = 'warm';
+add('S21', { title: 'Callback: “Ten engineers by March?”', framing: 'Zoom speaker view (same tile as S03)', action: 'The board member is back, same frown, same question', method: 'GEN (webcam)', beat: BG }, (lt, d, F) => {
+  F.expr = { board: { AK_01_BrowDownLeft: 0.45, AK_02_BrowDownRight: 0.45, AK_36_MouthPressLeft: 0.3, AK_37_MouthPressRight: 0.3 } };
+  speaker(F, lt, 'board');
 });
-add('S22', { key: 0.8, title: '“Would we put a claim in an ad we hadn’t checked?”', framing: 'CU Lynk on desk', action: 'Lynk answers, deadpan; super lands', method: '3D + COMP', beat: BG }, (lt, d, F) => {
-  const O = F.O; O.setLight('warm'); const L = O.lynk; L.group.visible = true; L.group.position.set(0.24, 0.765, -1.12); L.group.rotation.y = 0.37;
-  L.set({ blink: blinkAt(lt, 2.25), squash: lynkTalk(F), happy: smooth(range(lt, 2.2, 2.4)) });
-  F.cam([0.46, 0.93, -0.55], [0.24, 0.85, -1.12], 30); F.render('office'); F.grade = 'warm';
-  F.html += `<div class="abs" style="inset:0;background:rgba(0,0,0,${0.35 * range(lt, 0.2, 0.4)})"></div>`;
-  F.html += sup('“Would we put a claim in an ad<br>we <span class="acc">hadn’t checked?</span>”', lt, { a: 0.25, y: 70, size: 46 });
+add('S22', { key: 0.85, title: '“Eight. In February. Two still on calls.”', framing: 'Zoom speaker view, founder', action: 'Founder, relaxed, half-smile; the answer is honest down to what is still open', method: 'GEN (webcam)', beat: BG }, (lt, d, F) => {
+  F.expr = { founder: { AK_44_MouthSmileLeft: 0.35, AK_45_MouthSmileRight: 0.28, AK_07_CheekSquintLeft: 0.2, AK_08_CheekSquintRight: 0.15 } };
+  speaker(F, lt, 'founder', { label: 'You', extraHTML: sup('“Eight. In February.<br><span class="acc">Two still on calls.</span>”', lt, { a: 0.15, y: 540, size: 40 }) });
 });
-add('S23', { key: 0.85, title: 'End card', framing: 'W, slow push', action: 'Founder pulls the laptop in and gets to work; wordmark + tagline; Lynk blinks once', method: 'GEN + COMP', beat: BH }, (lt, d, F) => {
+add('S23', { key: 0.9, title: 'The line rises', framing: 'CU whiteboard, slow pull-out', action: 'The ARR line lifts off $1M and climbs to $10M; the sticky-note hires hold; the team list fills in', method: 'COMP / 2D anim', beat: BH }, (lt, d, F) => {
+  const O = F.O; O.setLight('warm'); O.founder.root.visible = false; O.chair.visible = false; O.laptop.visible = false;
+  F.board({ droop: 1, recover: easeInOut(range(lt, 0.15, 1.9)), crossed: range(lt, 1.2, 1.6), listHires: lt > 1.7 });
+  const p = lt / d; F.cam([0.25, 1.62, lerp(-1.05, -0.7, easeOut(p))], [0.25, 1.6, -2.95], 34); F.render('office'); F.grade = 'warm';
+  F.html += `<div class="abs" style="inset:0;background:rgba(0,0,0,${0.45 * smooth(range(lt, 1.9, 2.3))})"></div>`;
+  F.html += sup('Now you rise to the level<br>of <span class="acc">yours.</span>', lt, { a: 2.0, y: 250, size: 62 });
+});
+function endCard(lt, d, F) {
   const O = F.O; O.setLight('warm'); F.board({ droop: 0, crossed: 1, listHires: true }); O.founder.pose(POSES.type);
   const L = O.lynk; L.group.visible = true; L.group.position.set(0.3, 0.765, -1.0); L.group.rotation.y = 0; L.set({ blink: blinkAt(lt, 2.2) });
-  F.cam([0, 1.45, lerp(2.7, 2.5, lt / d)], [0, 1.1, -1.8], 40); F.render('office'); F.grade = 'warm';
+  F.cam([0, 1.45, lerp(2.7, 2.45, Math.min(1, lt / 6))], [0, 1.1, -1.8], 40); F.render('office'); F.grade = 'warm';
   const o = smooth(range(lt, 0.2, 0.8));
   F.html += `<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(19,19,17,${0.82 * o}) 0%,rgba(19,19,17,${0.55 * o}) 60%,rgba(19,19,17,${0.2 * o}) 100%)"></div>
-   <img src="./assets/Logo_mylynkai.png" class="abs" style="left:440px;top:${170 + (1 - o) * 10}px;width:400px;opacity:${o}">
-   <div class="sup" style="top:345px;font-size:54px;opacity:${smooth(range(lt, 0.6, 1.1))}">Hire what <span class="acc">holds up.</span></div>
-   <div class="abs" style="left:560px;top:450px;width:160px;text-align:center;padding:8px 0;border-radius:999px;background:#2563EB;font:600 18px Inter;opacity:${smooth(range(lt, 1.0, 1.4))}">mylynk.ai</div>`;
+   <img src="./assets/Logo_mylynkai.png" class="abs" style="left:440px;top:${150 + (1 - o) * 10}px;width:400px;opacity:${o}">
+   <div class="sup" style="top:320px;font-size:54px;opacity:${smooth(range(lt, 0.6, 1.1))}">Hire what <span class="acc">holds up.</span></div>
+   <div class="abs" style="left:0;width:1280px;top:410px;text-align:center;font:500 22px Inter;color:#cfcbc2;opacity:${smooth(range(lt, 0.9, 1.3))}">Tell Lynk who you need.</div>
+   <div class="abs" style="left:560px;top:458px;width:160px;text-align:center;padding:8px 0;border-radius:999px;background:#2563EB;font:600 18px Inter;opacity:${smooth(range(lt, 1.1, 1.5))}">mylynk.ai</div>`;
+}
+add('S24', { key: 0.9, title: 'End card', framing: 'W, slow push', action: 'Founder at work under the risen line; wordmark, tagline, call to action', method: 'GEN + COMP', beat: BI }, (lt, d, F) => endCard(lt, d, F));
+add('S25', { key: 0.75, title: 'Stinger: “Hey… can I redo that call?”', framing: 'End card + Zoom tile pops in', action: 'The 10x pops up over the end card asking for a retake; Lynk blinks; cut to black', method: 'GEN (webcam) + COMP', beat: BI }, (lt, d, F) => {
+  endCard(lt + DUR.S24, d, F);
+  const s = backOut(range(lt, 0.0, 0.3)); const R = [880, 486, 360, 203];
+  F.expr = { c10x: { AK_03_BrowInnerUp: 0.55, AK_44_MouthSmileLeft: 0.25, AK_45_MouthSmileRight: 0.1 } };
+  if (s > 0.01) F.tile(scaleRect(R, s), CAST.c10x, F.t, { talk: lt > 0.15 && lt < 2.2, dist: 0.85 });
+  if (s > 0.6) F.html += `<div class="tframe" style="left:${R[0]}px;top:${R[1]}px;width:${R[2]}px;height:${R[3]}px"></div><div class="tlabel" style="left:${R[0] + 8}px;top:${R[1] + R[3] - 30}px">${CAST.c10x.label}</div>`;
+  F.html += sup('“Hey… can I <span class="acc">redo</span> that call?”', lt, { a: 0.2, y: 600, size: 34 });
+  F.html += `<div class="abs" style="inset:0;background:#000;opacity:${smooth(range(lt, d - 0.25, d))}"></div>`;
 });
 
 /* ---------------- timeline ---------------- */
 let cur = 0;
-export const SHOTS = SH.map((s) => { const d = DUR[s.id]; const o = { ...s, start: cur, end: cur + d, dur: d }; cur += d; return o; });
+export const SHOTS = SH.map((s) => { const d = DUR[s.id] / SPEED; const o = { ...s, start: cur, end: cur + d, dur: d }; cur += d; return o; });
 export const TOTAL = cur;
-const at = (id, off) => SHOTS.find((s) => s.id === id).start + off;
+const at = (id, off) => SHOTS.find((s) => s.id === id).start + off / SPEED;  // off in story seconds
 
 /* voice cues: [lineId, shot, offset, speaker, text] */
 export const CUES = [
@@ -272,14 +289,15 @@ export const CUES = [
   ['L18', 'S18', 0.05, 'FOUNDER', 'Wait. You called them?'],
   ['L19', 'S19', 0.5, 'LYNK', 'Then I write down what held up.'],
   ['L20', 'S20', 0.2, 'VO', 'Resumes. Referrals. Intros. Checked.'],
-  ['L21', 'S21', 0.05, 'FOUNDER', 'But can I trust it?'],
-  ['L22', 'S22', 0.2, 'LYNK', 'Would we put a claim in an ad we hadn’t checked?'],
-  ['L23', 'S23', 0.6, 'VO', 'mylynk. Hire what holds up.'],
+  ['L24', 'S21', 0.1, 'MR MEHTA', 'Ten engineers by March?'],
+  ['L25', 'S22', 0.1, 'FOUNDER', 'Eight. In February. Two still on calls.'],
+  ['L23', 'S24', 0.6, 'VO', 'mylynk. Hire what holds up.'],
+  ['L26', 'S25', 0.2, 'ROHAN', 'Hey… can I redo that call?'],
 ].map(([id, shot, off, who, text]) => ({ id, shot, start: at(shot, off), who, text }));
 
 /* SFX cues */
 export const SFX = [
   { sfx: 'blip', start: at('S01', 1.15) }, { sfx: 'blip', start: at('S13', 1.0) }, { sfx: 'blip', start: at('S18', 1.0) },
-  { sfx: 'blip', start: at('S22', 2.25) }, { sfx: 'blip', start: at('S23', 2.2) },
+  { sfx: 'blip', start: at('S24', 2.2) }, { sfx: 'blip', start: at('S25', 0.05) },
   ...stampTimes.map((r) => ({ sfx: 'stamp', start: at('S20', r + 0.14) })),
 ];

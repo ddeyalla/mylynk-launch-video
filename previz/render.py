@@ -4,13 +4,15 @@ usage:
   python3 render.py keyframes            # one frame per shot -> out/keys/S01.jpg ...
   python3 render.py frames [fps]         # full animatic frames -> out/frames/f_00001.jpg
   python3 render.py at 12.5 [name]       # single frame
+  add --comp to composite the Blender renders from web/blender/ (writes out_v7/)
 """
 import json, sys, subprocess, time, pathlib, socket
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).parent
 WEB = ROOT / "web"
-OUT = ROOT / "out_v5"
+COMP = "--comp" in sys.argv
+OUT = ROOT / ("out_v7" if COMP else "out_v6")
 LINES = ROOT / "audio" / "lines_v6.json"
 
 
@@ -32,14 +34,14 @@ def main():
             logs = []
             pg.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
             pg.on("pageerror", lambda e: logs.append(f"pageerror: {e}"))
-            burn = "?burnin=1" if "--burnin" in sys.argv else ""
-            pg.goto(f"http://127.0.0.1:{port}/index.html{burn}")
+            q = [k for k, on in (("burnin=1", "--burnin" in sys.argv), ("comp=1", COMP)) if on]
+            pg.goto(f"http://127.0.0.1:{port}/index.html" + ("?" + "&".join(q) if q else ""))
             try:
                 pg.wait_for_function("window.PREVIZ_READY === true", timeout=60000)
             except Exception:
                 print("\n".join(logs)); raise
             if LINES.exists():
-                durs = {l["id"]: l["duration"] for l in json.loads(LINES.read_text())}
+                durs = {l["id"]: l["duration"] / 1.2 for l in json.loads(LINES.read_text())}
                 pg.evaluate("m => PREVIZ.setCueDur(m)", durs)
             meta = pg.evaluate("({total: PREVIZ.TOTAL, shots: PREVIZ.shots, cues: PREVIZ.CUES, sfx: PREVIZ.SFX})")
             OUT.mkdir(exist_ok=True)
@@ -48,6 +50,7 @@ def main():
 
             def shot(t, path):
                 pg.evaluate(f"PREVIZ.renderAt({t})")
+                if COMP: pg.evaluate("Promise.all([...document.querySelectorAll('#comp img')].map((i) => i.decode().catch(() => {})))")
                 stage.screenshot(path=str(path), type="jpeg", quality=90)
 
             if mode == "keyframes":

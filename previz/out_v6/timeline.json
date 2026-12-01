@@ -1,0 +1,535 @@
+{
+ "total": 53.75,
+ "shots": [
+  {
+   "id": "S01",
+   "key": 0.9,
+   "title": "Cold open: gallery builds",
+   "framing": "Zoom gallery, screen",
+   "action": "Six tiles pop in, Lynk self-view blinks, title super",
+   "method": "UI + COMP",
+   "beat": "A \u00b7 Cold open",
+   "start": 0,
+   "end": 2.166666666666667,
+   "dur": 2.166666666666667
+  },
+  {
+   "id": "S02",
+   "title": "\u201cCongrats on the round!\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Investor beams",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 2.166666666666667,
+   "end": 3.333333333333334,
+   "dur": 1.1666666666666667
+  },
+  {
+   "id": "S03",
+   "title": "\u201cWe need ten engineers by March.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Board member, unsmiling, suit",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 3.333333333333334,
+   "end": 5.416666666666668,
+   "dur": 2.0833333333333335
+  },
+  {
+   "id": "S04",
+   "title": "\u201cI\u2019m basically a 10x.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Cocky candidate under neon, gaming chair",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 5.416666666666668,
+   "end": 6.833333333333335,
+   "dur": 1.4166666666666667
+  },
+  {
+   "id": "S05",
+   "title": "\u201cNinety days notice.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Candidate in a home kitchen",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 6.833333333333335,
+   "end": 8.833333333333336,
+   "dur": 2
+  },
+  {
+   "id": "S06",
+   "title": "\u201c\u2026my counter-offer.\u201d",
+   "framing": "Zoom speaker view",
+   "action": "Candidate with a packed bag",
+   "method": "GEN (webcam)",
+   "beat": "A \u00b7 Cold open",
+   "start": 8.833333333333336,
+   "end": 11.083333333333336,
+   "dur": 2.2500000000000004
+  },
+  {
+   "id": "S07",
+   "key": 0.85,
+   "title": "Collapse to the founder",
+   "framing": "Zoom gallery \u2192 founder tile",
+   "action": "Gallery collapses to the founder; line to the lens",
+   "method": "GEN (webcam)",
+   "beat": "B \u00b7 The turn",
+   "start": 11.083333333333336,
+   "end": 14.500000000000002,
+   "dur": 3.4166666666666665
+  },
+  {
+   "id": "S08",
+   "key": 0.9,
+   "title": "\u201cSome founders drown in resumes.\u201d",
+   "framing": "W, black void, slow push",
+   "action": "Founder buried by falling resumes",
+   "method": "GEN / COMP",
+   "beat": "C \u00b7 Escalation",
+   "start": 14.500000000000002,
+   "end": 16.5,
+   "dur": 2
+  },
+  {
+   "id": "S09",
+   "key": 0.9,
+   "title": "\u201cSome take forty calls a week.\u201d",
+   "framing": "Zoom grid, screen",
+   "action": "Founder tile shrinks as the grid splits 4 \u2192 16 \u2192 64",
+   "method": "UI + COMP",
+   "beat": "C \u00b7 Escalation",
+   "start": 16.5,
+   "end": 18.166666666666668,
+   "dur": 1.6666666666666667
+  },
+  {
+   "id": "S10",
+   "title": "\u201cEveryone raises for ten. Then stalls at one.\u201d",
+   "framing": "CU whiteboard, slow push",
+   "action": "ARR line toward $10M droops under sticky-note hires, flattens at $1M",
+   "method": "COMP / 2D anim",
+   "beat": "C \u00b7 Escalation",
+   "start": 18.166666666666668,
+   "end": 21.166666666666668,
+   "dur": 3
+  },
+  {
+   "id": "S11",
+   "key": 0.85,
+   "title": "Thesis",
+   "framing": "Hold on the flat line",
+   "action": "Silence. The thesis super.",
+   "method": "COMP",
+   "beat": "C \u00b7 Escalation",
+   "start": 21.166666666666668,
+   "end": 22.833333333333336,
+   "dur": 1.6666666666666667
+  },
+  {
+   "id": "S12",
+   "title": "\u201cOkay. Enough of this.\u201d",
+   "framing": "MCU frontal",
+   "action": "Founder sits up, shuts the laptop lid halfway",
+   "method": "GEN",
+   "beat": "C \u00b7 Escalation",
+   "start": 22.833333333333336,
+   "end": 24.083333333333336,
+   "dur": 1.25
+  },
+  {
+   "id": "S13",
+   "key": 0.75,
+   "title": "Lynk drops in",
+   "framing": "CU, desk level",
+   "action": "Lynk drops onto the desk, squashes, blinks up at the founder",
+   "method": "3D + plate",
+   "beat": "D \u00b7 What\u2019s mylynk?",
+   "start": 24.083333333333336,
+   "end": 25.500000000000004,
+   "dur": 1.4166666666666667
+  },
+  {
+   "id": "S14",
+   "title": "\u201cWhat\u2019s mylynk? I\u2019ll let Lynk answer.\u201d",
+   "framing": "OTS from behind Lynk, on founder",
+   "action": "Founder squints at the blob",
+   "method": "GEN",
+   "beat": "D \u00b7 What\u2019s mylynk?",
+   "start": 25.500000000000004,
+   "end": 28.41666666666667,
+   "dur": 2.916666666666667
+  },
+  {
+   "id": "S15",
+   "key": 0.6,
+   "title": "Lynk, the presenter",
+   "framing": "White studio, MS",
+   "action": "Lynk centred in a white cyc, talking to camera",
+   "method": "3D",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 28.41666666666667,
+   "end": 30.750000000000004,
+   "dur": 2.3333333333333335
+  },
+  {
+   "id": "S16",
+   "key": 0.5,
+   "title": "Lynk calls the 10x",
+   "framing": "Split screen: Lynk | candidate",
+   "action": "Lynk asks about the outage on his resume",
+   "method": "UI + GEN",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 30.750000000000004,
+   "end": 32.25,
+   "dur": 1.5
+  },
+  {
+   "id": "S17",
+   "key": 0.7,
+   "title": "\u201cThe\u2026 which outage?\u201d",
+   "framing": "Zoom speaker view",
+   "action": "The 10x freezes; tiny sweat, no answer",
+   "method": "GEN (webcam)",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 32.25,
+   "end": 33.833333333333336,
+   "dur": 1.5833333333333333
+  },
+  {
+   "id": "S18",
+   "title": "\u201cWait. You called them?\u201d",
+   "framing": "MCU frontal, Lynk in foreground",
+   "action": "Founder leans in; Lynk blinks",
+   "method": "GEN",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 33.833333333333336,
+   "end": 35.333333333333336,
+   "dur": 1.5
+  },
+  {
+   "id": "S19",
+   "key": 0.97,
+   "title": "The report writes itself",
+   "framing": "Screen, report card",
+   "action": "Claim \u2192 What held up (red) \u2192 Still open",
+   "method": "UI",
+   "beat": "E \u00b7 Lynk explains",
+   "start": 35.333333333333336,
+   "end": 37.083333333333336,
+   "dur": 1.7500000000000002
+  },
+  {
+   "id": "S20",
+   "key": 0.55,
+   "title": "Signature montage: the stamp",
+   "framing": "Screen, cards slide past",
+   "action": "Held up \u2713 / \u2717 stamps land on a resume, a referral, LinkedIn, an intro email, a Zoom tile; accelerating",
+   "method": "UI",
+   "beat": "F \u00b7 Signature montage",
+   "start": 37.083333333333336,
+   "end": 40.66666666666667,
+   "dur": 3.5833333333333335
+  },
+  {
+   "id": "S21",
+   "title": "Callback: \u201cTen engineers by March?\u201d",
+   "framing": "Zoom speaker view (same tile as S03)",
+   "action": "The board member is back, same frown, same question",
+   "method": "GEN (webcam)",
+   "beat": "G \u00b7 Callback",
+   "start": 40.66666666666667,
+   "end": 42.583333333333336,
+   "dur": 1.9166666666666665
+  },
+  {
+   "id": "S22",
+   "key": 0.85,
+   "title": "\u201cEight. In February. Two still on calls.\u201d",
+   "framing": "Zoom speaker view, founder",
+   "action": "Founder, relaxed, half-smile; the answer is honest down to what is still open",
+   "method": "GEN (webcam)",
+   "beat": "G \u00b7 Callback",
+   "start": 42.583333333333336,
+   "end": 46,
+   "dur": 3.4166666666666665
+  },
+  {
+   "id": "S23",
+   "key": 0.9,
+   "title": "The line rises",
+   "framing": "CU whiteboard, slow pull-out",
+   "action": "The ARR line lifts off $1M and climbs to $10M; the sticky-note hires hold; the team list fills in",
+   "method": "COMP / 2D anim",
+   "beat": "H \u00b7 The rise",
+   "start": 46,
+   "end": 48.666666666666664,
+   "dur": 2.666666666666667
+  },
+  {
+   "id": "S24",
+   "key": 0.9,
+   "title": "End card",
+   "framing": "W, slow push",
+   "action": "Founder at work under the risen line; wordmark, tagline, call to action",
+   "method": "GEN + COMP",
+   "beat": "I \u00b7 End + stinger",
+   "start": 48.666666666666664,
+   "end": 51.5,
+   "dur": 2.8333333333333335
+  },
+  {
+   "id": "S25",
+   "key": 0.75,
+   "title": "Stinger: \u201cHey\u2026 can I redo that call?\u201d",
+   "framing": "End card + Zoom tile pops in",
+   "action": "The 10x pops up over the end card asking for a retake; Lynk blinks; cut to black",
+   "method": "GEN (webcam) + COMP",
+   "beat": "I \u00b7 End + stinger",
+   "start": 51.5,
+   "end": 53.75,
+   "dur": 2.2500000000000004
+  }
+ ],
+ "cues": [
+  {
+   "id": "L01",
+   "shot": "S01",
+   "start": 0.16666666666666669,
+   "who": "VO",
+   "text": "There\u2019s a lot you hear after you raise.",
+   "dur": 1.4416666666666667
+  },
+  {
+   "id": "L02",
+   "shot": "S02",
+   "start": 2.2083333333333335,
+   "who": "PRIYA",
+   "text": "Congrats on the round!",
+   "dur": 0.9783333333333333
+  },
+  {
+   "id": "L03",
+   "shot": "S03",
+   "start": 3.3750000000000004,
+   "who": "MR MEHTA",
+   "text": "We need ten engineers by March.",
+   "dur": 1.846666666666667
+  },
+  {
+   "id": "L04",
+   "shot": "S04",
+   "start": 5.458333333333335,
+   "who": "ROHAN",
+   "text": "I\u2019m basically a 10x.",
+   "dur": 1.2808333333333333
+  },
+  {
+   "id": "L05",
+   "shot": "S05",
+   "start": 6.875000000000002,
+   "who": "ANANYA",
+   "text": "Ninety days notice. Buyout\u2019s on you?",
+   "dur": 1.8575000000000002
+  },
+  {
+   "id": "L06",
+   "shot": "S06",
+   "start": 8.875000000000002,
+   "who": "KABIR",
+   "text": "Let me check with my counter-offer.",
+   "dur": 2.155
+  },
+  {
+   "id": "L07",
+   "shot": "S07",
+   "start": 11.16666666666667,
+   "who": "VO",
+   "text": "But there\u2019s one thing every founder says.",
+   "dur": 1.749166666666667
+  },
+  {
+   "id": "L08",
+   "shot": "S07",
+   "start": 13.083333333333336,
+   "who": "FOUNDER",
+   "text": "I just need the right people.",
+   "dur": 1.1566666666666667
+  },
+  {
+   "id": "L09",
+   "shot": "S08",
+   "start": 14.583333333333336,
+   "who": "VO",
+   "text": "Some founders drown in resumes.",
+   "dur": 1.8533333333333335
+  },
+  {
+   "id": "L10",
+   "shot": "S09",
+   "start": 16.583333333333332,
+   "who": "VO",
+   "text": "Some take forty calls a week.",
+   "dur": 1.47
+  },
+  {
+   "id": "L11",
+   "shot": "S10",
+   "start": 18.291666666666668,
+   "who": "VO",
+   "text": "Everyone raises for ten. Then stalls at one.",
+   "dur": 2.645
+  },
+  {
+   "id": "L12",
+   "shot": "S12",
+   "start": 22.916666666666668,
+   "who": "FOUNDER",
+   "text": "Okay. Enough of this.",
+   "dur": 1.1025
+  },
+  {
+   "id": "L13",
+   "shot": "S13",
+   "start": 24.208333333333336,
+   "who": "VO",
+   "text": "That\u2019s why there\u2019s mylynk.",
+   "dur": 1.0958333333333334
+  },
+  {
+   "id": "L14",
+   "shot": "S14",
+   "start": 25.583333333333336,
+   "who": "VO",
+   "text": "Now you might ask, what\u2019s mylynk? I\u2019ll let Lynk answer.",
+   "dur": 2.6425
+  },
+  {
+   "id": "L15",
+   "shot": "S15",
+   "start": 28.500000000000004,
+   "who": "LYNK",
+   "text": "Tell me who you need. I\u2019ll call every candidate.",
+   "dur": 2.2125
+  },
+  {
+   "id": "L16",
+   "shot": "S16",
+   "start": 30.833333333333336,
+   "who": "LYNK",
+   "text": "Walk me through the outage you fixed.",
+   "dur": 1.3375000000000001
+  },
+  {
+   "id": "L17",
+   "shot": "S17",
+   "start": 32.291666666666664,
+   "who": "ROHAN",
+   "text": "The\u2026 which outage?",
+   "dur": 1.39
+  },
+  {
+   "id": "L18",
+   "shot": "S18",
+   "start": 33.875,
+   "who": "FOUNDER",
+   "text": "Wait. You called them?",
+   "dur": 1.4025
+  },
+  {
+   "id": "L19",
+   "shot": "S19",
+   "start": 35.75,
+   "who": "LYNK",
+   "text": "Then I write down what held up.",
+   "dur": 1.3691666666666666
+  },
+  {
+   "id": "L20",
+   "shot": "S20",
+   "start": 37.25,
+   "who": "VO",
+   "text": "Resumes. Referrals. Intros. Checked.",
+   "dur": 2.825
+  },
+  {
+   "id": "L24",
+   "shot": "S21",
+   "start": 40.75000000000001,
+   "who": "MR MEHTA",
+   "text": "Ten engineers by March?",
+   "dur": 1.6183333333333334
+  },
+  {
+   "id": "L25",
+   "shot": "S22",
+   "start": 42.66666666666667,
+   "who": "FOUNDER",
+   "text": "Eight. In February. Two still on calls.",
+   "dur": 3.1383333333333336
+  },
+  {
+   "id": "L23",
+   "shot": "S24",
+   "start": 49.166666666666664,
+   "who": "VO",
+   "text": "mylynk. Hire what holds up.",
+   "dur": 1.7416666666666667
+  },
+  {
+   "id": "L26",
+   "shot": "S25",
+   "start": 51.666666666666664,
+   "who": "ROHAN",
+   "text": "Hey\u2026 can I redo that call?",
+   "dur": 1.719166666666667
+  }
+ ],
+ "sfx": [
+  {
+   "sfx": "blip",
+   "start": 0.9583333333333333
+  },
+  {
+   "sfx": "blip",
+   "start": 24.916666666666668
+  },
+  {
+   "sfx": "blip",
+   "start": 34.66666666666667
+  },
+  {
+   "sfx": "blip",
+   "start": 50.5
+  },
+  {
+   "sfx": "blip",
+   "start": 51.541666666666664
+  },
+  {
+   "sfx": "stamp",
+   "start": 37.24166666666667
+  },
+  {
+   "sfx": "stamp",
+   "start": 37.95
+  },
+  {
+   "sfx": "stamp",
+   "start": 38.530833333333334
+  },
+  {
+   "sfx": "stamp",
+   "start": 39.00711666666667
+  },
+  {
+   "sfx": "stamp",
+   "start": 39.397669
+  },
+  {
+   "sfx": "stamp",
+   "start": 39.747669
+  }
+ ]
+}

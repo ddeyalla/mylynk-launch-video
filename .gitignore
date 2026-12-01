@@ -8,10 +8,12 @@ ref2/
 
 # heavy or regenerable build outputs
 previz/out/
-previz/out_v5/frames/
-previz/out_v5/mix.wav
-previz/out_v5/board/animatic.mp4
-previz/out_v5/*.jpg
+previz/out_v5/
+previz/out_v6/frames/
+previz/out_v6/mix.wav
+previz/out_v6/board/animatic.mp4
+previz/out_v6/*.jpg
+previz/lookdev/*.glb
 
 # sources and environments
 previz/assets_src/
@@ -22,3 +24,7 @@ previz/audio/lines_v5/
 
 # music: download separately (see README)
 previz/audio/music_src/
+
+# Blender bakes and renders (regenerable, large)
+previz/web/blender/
+previz/out_v7/

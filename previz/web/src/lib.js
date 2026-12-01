@@ -134,9 +134,9 @@ function applyPose(p, s) {
 export function makeLynk(r = 0.1) {
   const g = new THREE.Group();
   const body = new THREE.Group(); g.add(body);
-  const mat = new THREE.MeshPhysicalMaterial({ color: '#7d8ff7', roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.15, sheen: 0.4, sheenColor: new THREE.Color('#c9d2ff'), emissive: '#2a3aa8', emissiveIntensity: 0.12 });
+  const mat = new THREE.MeshPhysicalMaterial({ color: '#7d8ff7', roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.15, sheen: 0.4, sheenColor: new THREE.Color('#c9d2ff'), emissive: '#2a3aa8', emissiveIntensity: 0.12 }); mat.name = 'LynkBody';
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 36), mat); m.castShadow = true; m.scale.set(1.08, 0.94, 1); body.add(m);
-  const eyeMat = new THREE.MeshPhysicalMaterial({ color: '#0b0b12', roughness: 0.1, clearcoat: 1 });
+  const eyeMat = new THREE.MeshPhysicalMaterial({ color: '#0b0b12', roughness: 0.1, clearcoat: 1 }); eyeMat.name = 'LynkEye';
   const eyes = [];
   for (const s of [-1, 1]) {
     const e = new THREE.Mesh(new THREE.SphereGeometry(r * 0.17, 20, 16), eyeMat);

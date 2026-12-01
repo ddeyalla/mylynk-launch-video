@@ -12,6 +12,10 @@
   #stage { position:relative; width:1280px; height:720px; overflow:hidden; background:#000; font-family: Inter, sans-serif; color:var(--ink); }
   #gl { position:absolute; inset:0; }
   #ui { position:absolute; inset:0; pointer-events:none; }
+  #comp { position:absolute; inset:0; }
+  #comp img { position:absolute; display:block; }
+  #comp .cbg { inset:0; width:1280px; height:720px; }
+  #comp .ctile { object-fit:cover; }
   #grade { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; }
   #grain { position:absolute; inset:-64px; pointer-events:none; opacity:.09; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E"); }
   #vig { position:absolute; inset:0; pointer-events:none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
@@ -60,6 +64,7 @@
 <body>
 <div id="stage">
   <canvas id="gl" width="1280" height="720"></canvas>
+  <div id="comp"></div>
   <div id="ui"></div>
   <div id="grade"></div>
   <div id="vig"></div>

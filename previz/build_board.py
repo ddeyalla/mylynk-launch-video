@@ -5,7 +5,7 @@ usage: python3 build_board.py   (run after render.py keyframes and the animatic 
 import json, html, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).parent
-OUT = ROOT / "out_v5"
+OUT = ROOT / "out_v6"
 BOARD = OUT / "board"
 BOARD.mkdir(exist_ok=True)
 (BOARD / "keys").mkdir(exist_ok=True)
@@ -13,9 +13,9 @@ BOARD.mkdir(exist_ok=True)
 meta = json.loads((OUT / "timeline.json").read_text())
 for k in (OUT / "keys").glob("S*.jpg"):
     shutil.copy(k, BOARD / "keys" / k.name)
-has_video = (OUT / "mylynk_previz_v5_animatic.mp4").exists()
+has_video = (OUT / "mylynk_previz_v6_animatic.mp4").exists()
 if has_video:
-    shutil.copy(OUT / "mylynk_previz_v5_animatic.mp4", BOARD / "animatic.mp4")
+    shutil.copy(OUT / "mylynk_previz_v6_animatic.mp4", BOARD / "animatic.mp4")
 
 e = html.escape
 tc = lambda t: f"{int(t // 60)}:{t % 60:05.2f}"
@@ -118,9 +118,9 @@ page = f"""<title>Mylynk Launch Storyboard</title>
 <div class="wrap">
   <div class="top">
     <div>
-      <div class="eyebrow">mylynk.ai · launch film · previz v3 · script v5</div>
+      <div class="eyebrow">mylynk.ai · launch film · previz v4 · script v6</div>
       <h1>Things you hear <em>after you raise</em></h1>
-      <p class="lede">Storyboard and animatic for script v5: OSlash’s structure, Prism only as a tone reference. Every frame is rendered from code in three.js with rigged human models, and every voice is a local text-to-speech model. Click any panel to play the animatic from that shot.</p>
+      <p class="lede">Storyboard and animatic for script v6: OSlash’s structure, Prism only as a tone reference. Every frame is rendered from code in three.js with rigged human models, and every voice is a local text-to-speech model. Click any panel to play the animatic from that shot.</p>
       <div class="stats">
         <span><b>{len(meta['shots'])}</b>shots</span>
         <span><b>{len(order)}</b>beats</span>
@@ -131,10 +131,10 @@ page = f"""<title>Mylynk Launch Storyboard</title>
     <div>{video}</div>
   </div>
   <div class="note">
-    <div><h4>How it was made</h4><p>three.js scenes rendered in headless Chrome, frame by frame. The cast are Microsoft Rocketbox avatars (MIT licence, 7k-triangle rigged meshes), converted in Blender, posed by code and lip-synced from the VO. Lit with Poly Haven HDRIs (CC0), soft area lights, ambient occlusion and lens depth of field. No image or video generation models.</p></div>
-    <div><h4>Voice</h4><p>Scratch read with Qwen3-TTS 1.7B running locally on Apple silicon (MLX): each character's American voice is designed from a text description, then cloned for every line. Sound effects synthesised with ffmpeg. Replace with real VO before picture lock.</p></div>
+    <div><h4>How it was made</h4><p>three.js scenes rendered in headless Chrome, frame by frame. The cast are Microsoft Rocketbox avatars (MIT licence, 7k-triangle rigged meshes), converted in Blender, posed by code, lip-synced from the VO, with ARKit-style facial expressions, eye darts and a breathing idle on every character. Lit with Poly Haven HDRIs (CC0), soft area lights, ambient occlusion and lens depth of field. No image or video generation models.</p></div>
+    <div><h4>Voice</h4><p>Scratch read at 1.2× with Qwen3-TTS 1.7B running locally on Apple silicon (MLX): each character's American voice is designed from a text description, then cloned for every line. Sound effects synthesised with ffmpeg. Replace with real VO before picture lock.</p></div>
     <div><h4>Music</h4><p>“Umbrella Pants” by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0, under the cold open. “Curiosity” by Diego Nava (Mixkit free licence) from the product reveal. Both duck under the VO.</p></div>
-    <div><h4>Runtime</h4><p>{total:.1f}s, timed against the real scratch read. Every line lands inside its shot, so the cut stays under 60s with professional VO at a similar pace.</p></div>
+    <div><h4>Runtime</h4><p>{total:.1f}s at 1.2×, timed against the real scratch read. Every line lands inside its shot. v6 replaces the v5 ending with callbacks, the rising ARR line and a stinger.</p></div>
   </div>
   {''.join(sections)}
 </div>

@@ -8,8 +8,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { buildOffice, buildTileSet, buildVoid } from './sets.js';
 import { POSES, mixPose } from './lib.js';
-import { preloadHumans, AVATARS } from './human.js';
-import { SHOTS, TOTAL, CUES, SFX } from './shots.js';
+import { preloadHumans, AVATARS, IDLE } from './human.js';
+import { loadClips } from './mocap.js';
+import { SHOTS, TOTAL, CUES, SFX, SPEED } from './shots.js';
 
 const W = 1280, H = 720;
 const canvas = document.getElementById('gl');
@@ -26,9 +27,16 @@ const hdr = async (f) => { const t = await new RGBELoader().loadAsync(`./assets/
 const [envRoom, envStudio] = await Promise.all([hdr('lythwood_lounge'), hdr('brown_photostudio_02')]);
 await preloadHumans([...new Set(Object.values(AVATARS).map((a) => a.url))]);
 const LIP = await (await fetch('./assets/lipsync.json')).json();
+// CMU mocap: standing idle (40_10 wait for bus), seated idle (13_04), talking gestures (18_08 conversation)
+await loadClips({ idle: { url: './assets/mocap/40_10.bvh', start: 2, end: 50 }, sitIdle: { url: './assets/mocap/13_04.bvh', start: 3, end: 38 }, talk: { url: './assets/mocap/18_08.bvh', start: 1, end: 17 } });
 const O = buildOffice(), T = buildTileSet(), V = buildVoid();
 // cue speaker -> cast key (VO is off-screen: no lips)
 const WHO = { PRIYA: 'investor', 'MR MEHTA': 'board', ROHAN: 'c10x', ANANYA: 'cNotice', KABIR: 'cCounter', FOUNDER: 'founder', LYNK: 'lynk' };
+function talkWeight(k, t) {
+  let w = 0;
+  for (const c of CUES) { if (WHO[c.who] !== k) continue; const e = c.start + (LIP.lines[c.id] ? LIP.lines[c.id].frames.length / 24 : 1.5); w = Math.max(w, Math.min(1, (t - c.start + 0.25) / 0.35, (e + 0.35 - t) / 0.45)); }
+  return Math.max(0, w);
+}
 function speaking(t) {
   const s = {};
   for (const c of CUES) {
@@ -41,7 +49,29 @@ function speaking(t) {
 // natural blinks, de-synced per character
 const BL = { founder: 0.3, investor: 1.1, board: 2.0, c10x: 0.7, cNotice: 1.6, cCounter: 2.4 };
 const blinkOf = (k, t) => { const x = ((t + (BL[k] || 0)) % 3.3) / 0.16; return x > 1 ? 0 : Math.sin(x * Math.PI); };
-const face = (p, k, t, sp) => p && p.setFace && p.setFace(sp[k] ? sp[k].frame : null, LIP.visemes, blinkOf(k, t));
+// resting expression per character (ARKit-style AK_ shapes in the Rocketbox facial rig)
+const EXPR = {
+  founder: { AK_03_BrowInnerUp: 0.12, AK_36_MouthPressLeft: 0.1, AK_37_MouthPressRight: 0.1 },
+  investor: { AK_44_MouthSmileLeft: 0.55, AK_45_MouthSmileRight: 0.55, AK_07_CheekSquintLeft: 0.3, AK_08_CheekSquintRight: 0.3, AK_04_BrowOuterUpLeft: 0.25, AK_05_BrowOuterUpRight: 0.25 },
+  board: { AK_01_BrowDownLeft: 0.35, AK_02_BrowDownRight: 0.35, AK_30_MouthFrownLeft: 0.2, AK_31_MouthFrownRight: 0.2 },
+  c10x: { AK_44_MouthSmileLeft: 0.45, AK_45_MouthSmileRight: 0.12, AK_04_BrowOuterUpLeft: 0.2, AK_19_EyeSquintLeft: 0.2 },
+  cNotice: { AK_03_BrowInnerUp: 0.2, AK_42_MouthShrugLower: 0.15, AK_44_MouthSmileLeft: 0.15, AK_45_MouthSmileRight: 0.15 },
+  cCounter: { AK_03_BrowInnerUp: 0.45, AK_30_MouthFrownLeft: 0.15, AK_31_MouthFrownRight: 0.15, AK_11_EyeLookDownLeft: 0.25, AK_12_EyeLookDownRight: 0.25 },
+};
+const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+let shotExpr = {};
+function exprOf(k, t, sp) {
+  const e = { ...(EXPR[k] || {}), ...(shotExpr[k] || {}) };
+  // brows lift on stressed syllables while talking
+  if (sp[k]) { const a = sp[k].env || 0; e.AK_03_BrowInnerUp = (e.AK_03_BrowInnerUp || 0) + a * 0.35; e.AK_04_BrowOuterUpLeft = (e.AK_04_BrowOuterUpLeft || 0) + a * 0.2; e.AK_05_BrowOuterUpRight = (e.AK_05_BrowOuterUpRight || 0) + a * 0.2; }
+  // eye darts: a small saccade every 0.9 s, both eyes together
+  const seg = Math.floor((t + (BL[k] || 0) * 3) / 0.9), h = hash(seg + k.length * 13) - 0.5, v = hash(seg * 3.1 + 7);
+  const add = (n, w) => { e[n] = (e[n] || 0) + w; }, m = Math.abs(h) * 0.35;
+  if (h > 0) { add('AK_15_EyeLookOutLeft', m); add('AK_14_EyeLookInRight', m); } else { add('AK_13_EyeLookInLeft', m); add('AK_16_EyeLookOutRight', m); }
+  if (v > 0.75) { add('AK_17_EyeLookUpLeft', 0.15); add('AK_18_EyeLookUpRight', 0.15); }
+  return e;
+}
+const face = (p, k, t, sp) => p && p.setFace && p.setFace(sp[k] ? sp[k].frame : null, LIP.visemes, blinkOf(k, t), exprOf(k, t, sp));
 O.scene.environment = envRoom; O.scene.environmentIntensity = 0.45;
 V.scene.environment = envRoom; V.scene.environmentIntensity = 0.12;
 T.scene.environment = envStudio; T.scene.environmentIntensity = 0.5;
@@ -85,11 +115,13 @@ function viewport(rect) {
 }
 
 function makeF(t) {
-  const F = { t, html: '', grade: 'none', clear: '#000', O, T, V, speak: speaking(t) };
+  const F = { t: t * SPEED, html: '', grade: 'none', clear: '#000', O, T, V, speak: speaking(t), expr: {} };
   F.cam = (pos, look, fov = 40, up = [0, 1, 0]) => { cam.up.set(...up); cam.position.set(...pos); cam.fov = fov; cam.lookAt(...look); focusDist = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]); F.focus = focusDist; };
   F.render = (key, rect = [0, 0, W, H]) => {
     cam.aspect = viewport(rect); cam.updateProjectionMatrix(); lastRect = rect;
     const full = rect[0] === 0 && rect[1] === 0 && rect[2] === W && rect[3] === H;
+    if (key === 'office') face(O.founder, 'founder', F.t, F.speak); else if (key === 'void') face(V.founder, 'founder', F.t, F.speak);
+    if (full) { HOOK.render && HOOK.render(key, cam, F); if (COMP && key !== 'void') { COMP.bg = key; return; } }
     if (!full) { renderer.render(SCN[key], cam); return; }
     renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
     rpass.scene = gtao.scene = bokeh.scene = SCN[key];
@@ -105,11 +137,9 @@ function makeF(t) {
       p.root.position.set(0, 0, 0); p.root.rotation.set(0, 0, 0);
       const talk = opts.talk ? 1 : 0, still = opts.still || !opts.talk;
       const pose = { ...POSES.stand, lSh: [-0.2, 0, 0.12], rSh: [-0.2, 0, -0.12] };
-      if (!still) {
-        pose.headRx = Math.sin(tt * 7.3) * 0.05 * talk; pose.headRy = Math.sin(tt * 1.7) * 0.12; pose.headRz = Math.sin(tt * 2.3) * 0.04;
-        pose.spineRy = Math.sin(tt * 1.1) * 0.05;
-        pose.rSh = [-0.25 - Math.sin(tt * 3.1) * 0.08, 0, -0.12]; pose.rEl = -1.2 - Math.sin(tt * 4.2) * 0.2;
-      }
+      // motion comes from the mocap layer: idle, blended to talking gestures while this character speaks
+      pose.moT = tt; pose.moTalk = still ? 0 : talkWeight(cfg.id, F.t / SPEED + (tt - F.t) / SPEED); pose.moW = still && opts.frozen ? 0 : 1;
+      pose.rEl = -0.35;
       p.pose(pose); face(p, cfg.id, F.t + (opts.tOff || 0), opts.frozen ? {} : F.speak);
       const hp = new THREE.Vector3(); (p.J.head || p.root).getWorldPosition(hp);
       const dist = opts.dist || 0.95;
@@ -119,12 +149,31 @@ function makeF(t) {
       T.cam.position.set(0, 1.6, 0.9); T.cam.lookAt(0, 1.55, 0);
     }
     T.scene.background = new THREE.Color(cfg.wall || '#222');
+    T.cam.aspect = 16 / 9; T.cam.updateProjectionMatrix();
+    HOOK.tile && HOOK.tile(cfg, p, F);
+    if (COMP) { COMP.tiles.push({ rect, id: cfg.id, off: Math.round((tt - F.t) / SPEED * 24) }); lastRect = rect; return; }
     T.cam.aspect = viewport(rect); T.cam.updateProjectionMatrix();
     renderer.render(T.scene, T.cam); lastRect = rect;
   };
   return F;
 }
 
+// bake hooks (tools/bake.py) and comp mode (?comp=v7: draw Blender renders from web/blender/ under the same overlays)
+const HOOK = {};
+const COMP_DIR = new URLSearchParams(location.search).get('comp');
+let COMP = null, MANIFEST = null;
+if (COMP_DIR) { MANIFEST = await (await fetch(`./blender/manifest.json`)).json(); canvas.style.visibility = 'hidden'; }
+const feedFrame = (name, f) => { const r = MANIFEST[name]; if (!r) return null; const n = r[1] - r[0]; return r[0] + ((((f - r[0]) % n) + n) % n); };
+function compDraw(shot, f) {
+  const pad = (n) => String(n).padStart(5, '0'); let h = '';
+  if (COMP.bg) h += `<img class="cbg" src="./blender/${shot.id}/f_${pad(f)}.png">`;
+  for (const t of COMP.tiles) {
+    const name = `feed_${t.id}_${shot.id}`, ff = feedFrame(name, f + t.off); if (ff == null) continue;
+    const [x, y, w, hh] = t.rect.map(Math.round);
+    h += `<img class="ctile" src="./blender/${name}/f_${pad(ff)}.png" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px">`;
+  }
+  document.getElementById('comp').innerHTML = h;
+}
 const ui = document.getElementById('ui'), grade = document.getElementById('grade'), burn = document.getElementById('burn'), sub = document.getElementById('sub');
 let BURN = new URLSearchParams(location.search).has('burnin');
 
@@ -133,11 +182,16 @@ export function renderAt(t) {
   const shot = SHOTS.find((s) => t >= s.start && t < s.end) || SHOTS[SHOTS.length - 1];
   const lt = t - shot.start;
   resetOffice();
+  IDLE.t = t * SPEED; shotExpr = {};
   const F = makeF(t);
-  face(O.founder, 'founder', t, F.speak); face(V.founder, 'founder', t, F.speak);
+  // shots set F.expr before drawing; tiles read it live, office faces are applied after the shot code
+  Object.defineProperty(F, 'expr', { get: () => shotExpr, set: (v) => { shotExpr = v; } });
   renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
   renderer.setClearColor(0x000000, 0); renderer.clear();
-  shot.fn(lt, shot.dur, F);
+  O.founder.talk = V.founder.talk = talkWeight('founder', t);
+  if (COMP_DIR) COMP = { bg: null, tiles: [] };
+  shot.fn(lt * SPEED, shot.dur * SPEED, F);
+  if (COMP) { compDraw(shot, Math.round(t * 24)); canvas.style.visibility = shot.id === 'S08' ? 'visible' : 'hidden'; }
   // clear color for regions not drawn: fill via DOM background
   document.getElementById('stage').style.background = F.clear;
   ui.innerHTML = F.html;
@@ -151,11 +205,22 @@ export function renderAt(t) {
 }
 const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
+window.PREVIZ_INTERNAL = { O, T, V, cam, SCN, HOOK, getFocus: () => focusDist, renderAt: (t) => renderAt(t) };
 window.PREVIZ = {
   renderAt, TOTAL, CUES, SFX,
   setBurn: (b) => { BURN = b; },
   setCueDur: (m) => CUES.forEach((c) => { if (m[c.id]) c.dur = m[c.id]; }),
   shots: SHOTS.map(({ fn, ...s }) => s),
+  // export the office scene exactly as posed at time t (bones, morphs, camera) for a Blender look-dev render
+  exportOffice: async (t) => {
+    renderAt(t);
+    const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+    const c = cam.clone(); c.name = 'ShotCam'; O.scene.add(c);
+    const glb = await new GLTFExporter().parseAsync(O.scene, { binary: true, onlyVisible: true });
+    O.scene.remove(c);
+    let bin = ''; const u = new Uint8Array(glb); for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode(...u.subarray(i, i + 0x8000));
+    return { glb: btoa(bin), cam: { pos: cam.position.toArray(), quat: cam.quaternion.toArray(), fov: cam.fov, focus: focusDist } };
+  },
 };
 await document.fonts.ready;
 await Promise.all(['600 40px Caveat', '700 40px Caveat', '400 20px Inter', '700 20px Inter'].map((f) => document.fonts.load(f)));

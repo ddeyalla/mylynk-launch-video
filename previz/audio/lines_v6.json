@@ -159,5 +159,26 @@
     "text": "mylynk. Hire what holds up.",
     "file": "lines_v6/L23.wav",
     "duration": 2.09
+  },
+  {
+    "id": "L24",
+    "character": "BOARD",
+    "text": "Ten engineers by March?",
+    "file": "lines_v6/L24.wav",
+    "duration": 1.942
+  },
+  {
+    "id": "L25",
+    "character": "FOUNDER",
+    "text": "Eight. In February. Two still on calls.",
+    "file": "lines_v6/L25.wav",
+    "duration": 3.766
+  },
+  {
+    "id": "L26",
+    "character": "CAND1",
+    "text": "Hey… can I redo that call?",
+    "file": "lines_v6/L26.wav",
+    "duration": 2.063
   }
 ]

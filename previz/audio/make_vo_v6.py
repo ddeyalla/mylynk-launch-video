@@ -54,6 +54,10 @@ LINES = [
     ("L21", "FOUNDER", "But can I trust it?", "But can I trust it?"),
     ("L22", "LYNK", "Would we put a claim in an ad we hadn't checked?", "Would we put a claim in an ad we hadn't checked?"),
     ("L23", "FOUNDER", "mylynk. Hire what holds up.", "My Link. Hire what holds up."),
+    # script v6 ending (callbacks + stinger)
+    ("L24", "BOARD", "Ten engineers by March?", "Ten engineers. By March?"),
+    ("L25", "FOUNDER", "Eight. In February. Two still on calls.", "Eight. In February. Two are still on calls."),
+    ("L26", "CAND1", "Hey… can I redo that call?", "Hey... can I redo that call?"),
 ]
 
 

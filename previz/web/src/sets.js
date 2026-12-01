@@ -128,7 +128,7 @@ export function buildOffice() {
   // whiteboard
   const board = canvasTex(1400, 800, drawBoard); S.board = board;
   const bframe = box(2.24, 1.32, 0.04, std('#b9bcc2', 0.4, 0.6), 0.25, 1.62, -2.97); scene.add(bframe);
-  const bsurf = new THREE.Mesh(new THREE.PlaneGeometry(2.16, 1.24), new THREE.MeshStandardMaterial({ map: board.tex, roughness: 0.35 })); bsurf.position.set(0.25, 1.62, -2.945); scene.add(bsurf); S.boardMesh = bsurf;
+  const bsurf = new THREE.Mesh(new THREE.PlaneGeometry(2.16, 1.24), new THREE.MeshStandardMaterial({ map: board.tex, roughness: 0.35 })); bsurf.position.set(0.25, 1.62, -2.945); bsurf.name = 'Whiteboard'; bsurf.material.name = 'WhiteboardMat'; scene.add(bsurf); S.boardMesh = bsurf;
 
   // shelf + books
   const R = rng(11); const shelf = new THREE.Group(); shelf.position.set(-2.6, 0, -2.75); scene.add(shelf);
@@ -199,7 +199,7 @@ export function buildOffice() {
   S.sun.shadow.mapSize.set(4096, 4096); S.sun.shadow.radius = 4;
 
   S.setLight = (mode) => {
-    const day = mode === 'day', eve = mode === 'evening', warm = mode === 'warm';
+    S.lightMode = mode; const day = mode === 'day', eve = mode === 'evening', warm = mode === 'warm';
     S.sun.intensity = day ? 2.4 : warm ? 2.8 : 0.15;
     S.sun.color.set(warm ? '#ffd9a8' : '#eef3ff');
     S.hemi.intensity = eve ? 0.06 : 0.22;

@@ -9,7 +9,7 @@ The previz is a web page that can draw any moment of the film on request. `rende
 Blender's job is to **prepare the characters**. It turns free Microsoft Rocketbox avatars into small GLB files with their skeleton, textures and mouth shapes. Staging, lighting, cameras and rendering all happen in three.js. That keeps every shot in plain text you can diff, retime and re-render in a few minutes, without opening a 3D app.
 
 ```
-script-v5.md ──► shots.js (timings, cameras, action, captions)
+script-v6.md ──► shots.js (timings, cameras, action, captions)
                      │
 Rocketbox FBX ─Blender─► web/assets/humans/*.glb ──► human.js (rig + face)
                      │
@@ -18,13 +18,13 @@ Qwen3-TTS ──► audio/lines_v6/*.wav ──► lipsync.py ──► web/asse
               web/index.html  (three.js + HTML overlays)
                      │ render.py (Playwright + Chrome)
                      ▼
-   out_v5/keys/*.jpg   out_v5/frames/*.jpg   out_v5/timeline.json
+   out_v6/keys/*.jpg   out_v6/frames/*.jpg   out_v6/timeline.json
                                     │              │
                                     │       build_audio.py ──► mix.wav
                                     ▼              ▼
-                          ffmpeg ──► mylynk_previz_v5_animatic.mp4
+                          ffmpeg ──► mylynk_previz_v6_animatic.mp4
                                     │
-                           build_board.py ──► out_v5/board/index.html
+                           build_board.py ──► out_v6/board/index.html
 ```
 
 ## 1. Characters (Blender)
@@ -132,21 +132,21 @@ audio/.venv/bin/python tools/lipsync.py
 
 ## 6. Render (`previz/render.py`)
 
-`render.py` starts a local server, opens the page in headless Chrome (Metal GPU) and writes `out_v5/timeline.json` (shots, cues, SFX with absolute times). Then:
+`render.py` starts a local server, opens the page in headless Chrome (Metal GPU) and writes `out_v6/timeline.json` (shots, cues, SFX with absolute times). Then:
 
 | Mode | Output |
 |---|---|
-| `python3 render.py keyframes` | one frame per shot → `out_v5/keys/S01.jpg` … |
-| `python3 render.py frames 24 [--burnin]` | every frame → `out_v5/frames/` (about 1,334 frames, several minutes) |
+| `python3 render.py keyframes` | one frame per shot → `out_v6/keys/S01.jpg` … |
+| `python3 render.py frames 24 [--burnin]` | every frame → `out_v6/frames/` (about 1,290 frames, several minutes) |
 | `python3 render.py at 31.0 name` | a single frame |
 
 `--burnin` adds shot ID, timecode and subtitles. Drop it for a clean render.
 
-If the page times out on load (`wait_for_function … 60000ms`), run the command again. This has happened occasionally on a cold start. **Clear `out_v5/frames/` before a full render.** Old frames are not deleted automatically, and a shorter cut will otherwise pick up leftovers at the end.
+If the page times out on load (`wait_for_function … 60000ms`), run the command again. This has happened occasionally on a cold start. **Clear `out_v6/frames/` before a full render.** Old frames are not deleted automatically, and a shorter cut will otherwise pick up leftovers at the end.
 
 ## 7. Audio mix (`previz/build_audio.py`)
 
-`build_audio.py` reads `timeline.json` and builds `out_v5/mix.wav` with ffmpeg:
+`build_audio.py` reads `timeline.json` and builds `out_v6/mix.wav` with ffmpeg:
 
 - **Voice lines** are placed at their cue times.
 - **SFX** blips sit at 0.35 and stamps at 0.55.
@@ -161,13 +161,13 @@ Measured levels: voices are around -18 to -22 dBFS, music alone around -27 to -3
 ## 8. Assemble and storyboard
 
 ```bash
-ffmpeg -y -framerate 24 -i out_v5/frames/f_%05d.jpg -i out_v5/mix.wav \
+ffmpeg -y -framerate 24 -i out_v6/frames/f_%05d.jpg -i out_v6/mix.wav \
   -c:v libx264 -pix_fmt yuv420p -crf 20 -c:a aac -b:a 192k -shortest -movflags +faststart \
-  out_v5/mylynk_previz_v5_animatic.mp4
+  out_v6/mylynk_previz_v6_animatic.mp4
 python3 build_board.py
 ```
 
-`build_board.py` builds `out_v5/board/index.html`. For each beat it shows the keyframes with their framing, action, VO and method notes, plus the animatic. Clicking a panel plays the animatic from that shot. Open it from a local server, or host the `board/` folder.
+`build_board.py` builds `out_v6/board/index.html`. For each beat it shows the keyframes with their framing, action, VO and method notes, plus the animatic. Clicking a panel plays the animatic from that shot. Open it from a local server, or host the `board/` folder.
 
 ## Common changes
 
@@ -186,3 +186,15 @@ python3 build_board.py
 - **Final-quality 3D.** Load the GLBs in Blender, block cameras from the `F.cam` values in `shots.js`, and render in Cycles or Eevee. The GLBs already have the rig and mouth shapes.
 - **Better faces.** Swap Rocketbox for higher-poly scanned characters (MetaHuman or Character Creator) and retarget the same bone and viseme names.
 - **Real VO.** Drop recorded lines into `audio/lines_v6/` with the same IDs, then run `lipsync.py` and `build_audio.py`. Timing and lip-sync follow automatically.
+
+## Speed, faces and look-dev (added in v6)
+
+- **Playback speed.** `SPEED` in `shots.js` (currently 1.2) compresses the whole film. `DUR`, cue offsets and every animation threshold stay in *story* seconds; `main.js` passes `lt * SPEED` to each shot. `TEMPO` in `lipsync.py` and `build_audio.py` must match it, because the VO is time-stretched with `atempo`. The music plays at its normal speed.
+- **Faces.** `EXPR` in `main.js` gives each character a resting expression using the ARKit-style `AK_` shapes in the Rocketbox rig. A shot can override it with `F.expr = { founder: { AK_44_MouthSmileLeft: 0.4 } }`. On top of that, the brows lift with the loudness of the line, and the eyes make small darts every 0.9 s.
+- **Idle.** `human.js` layers breathing, a slow weight shift and head drift on every pose. Pass `noIdle: true` in a pose to switch it off.
+- **Blender look-dev.** To render any office shot in Cycles:
+  ```bash
+  python3 tools/export_shot.py 34.8 S18      # three.js scene at t -> lookdev/S18.glb + camera + reference frame
+  blender -b --factory-startup -P tools/lookdev_cycles.py -- lookdev/S18.glb lookdev/S18_cycles.png 160
+  ```
+  The export keeps the pose, the face shapes and the camera. The Cycles script adds the same HDRI, three area lights, subsurface skin, depth of field and AgX. It takes about 2 minutes on first run (shader compile), then roughly 5–15 s per frame.

@@ -5,9 +5,9 @@ usage: python3 build_audio.py  -> out/mix.wav
 import json, subprocess, pathlib
 
 ROOT = pathlib.Path(__file__).parent
-OUT = ROOT / "out_v5"
+OUT = ROOT / "out_v6"
 AUD = ROOT / "audio"
-TEMPO = 1.0  # brisker ad read than Kokoro's default pace
+TEMPO = 1.2  # whole film plays 1.2x (shots.js SPEED)
 
 meta = json.loads((OUT / "timeline.json").read_text())
 lines = {l["id"]: l for l in json.loads((AUD / "lines_v6.json").read_text())}
