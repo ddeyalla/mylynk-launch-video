@@ -12,7 +12,8 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).parent
 WEB = ROOT / "web"
 COMP = "--comp" in sys.argv
-OUT = ROOT / ("out_v7" if COMP else "out_v6")
+FILM = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--film=")), None)  # hero | cut30
+OUT = ROOT / (f"out_v7_{FILM}" if FILM else "out_v7" if COMP else "out_v6")
 LINES = ROOT / "audio" / "lines_v6.json"
 
 
@@ -34,13 +35,15 @@ def main():
             logs = []
             pg.on("console", lambda m: logs.append(f"{m.type}: {m.text}"))
             pg.on("pageerror", lambda e: logs.append(f"pageerror: {e}"))
-            q = [k for k, on in (("burnin=1", "--burnin" in sys.argv), ("comp=1", COMP)) if on]
-            pg.goto(f"http://127.0.0.1:{port}/index.html" + ("?" + "&".join(q) if q else ""))
-            try:
-                pg.wait_for_function("window.PREVIZ_READY === true", timeout=60000)
-            except Exception:
-                print("\n".join(logs)); raise
-            if LINES.exists():
+            q = [k for k, on in (("burnin=1", "--burnin" in sys.argv), ("comp=1", COMP), (f"film={FILM}", FILM)) if on]
+            for attempt in range(4):  # cold page loads occasionally stall; a reload fixes it
+                try:
+                    pg.goto(f"http://127.0.0.1:{port}/index.html" + ("?" + "&".join(q) if q else ""))
+                    pg.wait_for_function("window.PREVIZ_READY === true", timeout=60000); break
+                except Exception:
+                    if attempt == 3: print("\n".join(logs)); raise
+                    print("page load stalled, retrying", flush=True)
+            if LINES.exists() and not FILM:
                 durs = {l["id"]: l["duration"] / 1.2 for l in json.loads(LINES.read_text())}
                 pg.evaluate("m => PREVIZ.setCueDur(m)", durs)
             meta = pg.evaluate("({total: PREVIZ.TOTAL, shots: PREVIZ.shots, cues: PREVIZ.CUES, sfx: PREVIZ.SFX})")

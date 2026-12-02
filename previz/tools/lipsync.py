@@ -14,8 +14,9 @@ from misaki import en
 
 ROOT = Path(__file__).resolve().parent.parent
 AUD = ROOT / "audio"
-LINES = json.loads((AUD / "lines_v6.json").read_text())
-TEMPO, FPS = 1.2, 24
+V7 = "--v7" in sys.argv  # v7 lines already carry their tempo in the wav
+LINES = json.loads((AUD / ("lines_v7.json" if V7 else "lines_v6.json")).read_text())
+TEMPO, FPS = (1.0 if V7 else 1.2), 24
 VIS = ['Sil', 'PP', 'FF', 'TH', 'DD', 'KK', 'CH', 'SS', 'nn', 'RR', 'aa', 'E', 'I', 'O', 'U']
 MAP = {}
 for chars, v in [('pbm', 'PP'), ('fv', 'FF'), ('θð', 'TH'), ('td', 'DD'), ('kgŋ', 'KK'), ('ʧʤʃʒ', 'CH'),
@@ -29,7 +30,7 @@ g2p = en.G2P(trf=False, british=False, fallback=None)
 
 
 def phonemes(text):
-    text = text.replace('mylynk', 'my link').replace('Lynk', 'Link').replace('10x', 'ten x')
+    text = text.replace('…', ' ').replace('mylynk', 'my link').replace('Lynk', 'Link').replace('10x', 'ten x')
     ps, _ = g2p(text)
     return [MAP[c] for c in ps if c in MAP]
 
@@ -64,5 +65,5 @@ def track(line):
 
 
 out = {"visemes": [f"AA_VI_{i:02d}_{v}" for i, v in enumerate(VIS)], "lines": {l["id"]: track(l) for l in LINES}}
-(ROOT / "web" / "assets" / "lipsync.json").write_text(json.dumps(out, separators=(',', ':')))
+(ROOT / "web" / "assets" / ("lipsync_v7.json" if V7 else "lipsync.json")).write_text(json.dumps(out, separators=(',', ':')))
 print("lipsync.json", len(out["lines"]), "lines", sum(len(v["frames"]) for v in out["lines"].values()), "frames")

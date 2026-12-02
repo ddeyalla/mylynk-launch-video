@@ -28,3 +28,13 @@ previz/audio/music_src/
 # Blender bakes and renders (regenerable, large)
 previz/web/blender/
 previz/out_v7/
+
+# v7 films: keep the mp4s and timelines, drop frames and intermediates
+previz/out_v7_*/frames/
+previz/out_v7_*/keys/
+previz/out_v7_*/mix.wav
+previz/out_v7_*/*.jpg
+"reference videos/"
+reference videos/
+# review page videos are copies of the film outputs
+review/*.mp4

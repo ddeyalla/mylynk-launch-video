@@ -127,6 +127,7 @@ export function makeHuman(o) {
       let w = k === 'hips' ? (sit ? 0 : 0.5) : arm ? (sit ? 0.08 : 0.45) : sit ? 0.45 : 0.9;
       if (!moDelta(idle, k, t, MQ)) continue;
       if (talk > 0 && moDelta('talk', k, t * 0.9 + 3, MQ2)) { MQ.slerp(MQ2, talk); if (arm) w = lerpW(w, sit ? 0.35 : 0.8, talk); }
+      if (arm) w *= p.moArmW ?? 1;
       MA.identity().slerp(MQ, w * (p.moW ?? 1));
       const Qc = rest[k].Qc; MI.copy(Qc).invert();
       b.quaternion.multiply(MI.multiply(MA).multiply(Qc));

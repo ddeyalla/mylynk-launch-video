@@ -1,0 +1,159 @@
+<title>Lynk Film Scripts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a screenplay binder. Sticky script index on the left, one long column of beat sheets on the right. */
+:root {
+  --bg:#131311; --panel:#1b1b18; --line:#2c2b27; --fg:#edeae1; --mute:#9b978c; --lynk:#8b9bff; --red:#ff7a6b; --green:#7fd6a0;
+  --display:"Inter",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f5f4ef; --panel:#ecebe4; --line:#d9d6cc; --fg:#17171a; --mute:#6b685f; --lynk:#3446d6; --red:#c2412f; --green:#1f8a4c; color-scheme:light; } }
+:root[data-theme="light"] { --bg:#f5f4ef; --panel:#ecebe4; --line:#d9d6cc; --fg:#17171a; --mute:#6b685f; --lynk:#3446d6; --red:#c2412f; --green:#1f8a4c; color-scheme:light; }
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font:400 15px/1.55 var(--display); font-variation-settings:"opsz" 14; }
+.wrap { max-width:1180px; margin:0 auto; padding-block:48px 96px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); display:grid; grid-template-columns:230px minmax(0,1fr); gap:56px; }
+nav { position:sticky; top:calc(env(safe-area-inset-top, 0px) + 24px); align-self:start; display:grid; gap:2px; }
+nav .lbl { font:500 11px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+nav a { display:grid; grid-template-columns:22px 1fr auto; gap:8px; align-items:baseline; color:var(--fg); text-decoration:none; padding:7px 8px; border-radius:6px; font-size:14px; }
+nav a:hover, nav a:focus-visible { background:var(--panel); outline:none; }
+nav a span { font:500 12px var(--mono); color:var(--lynk); } nav a small { font:12px var(--mono); color:var(--mute); }
+nav .sep { height:1px; background:var(--line); margin:12px 0; }
+main { min-width:0; display:grid; gap:72px; }
+.hero h1 { font:600 clamp(40px,6vw,72px)/.95 var(--display); font-variation-settings:"opsz" 32; letter-spacing:-.04em; margin:0 0 18px; text-wrap:balance; }
+.hero h1 i { font-family:var(--serif); font-weight:400; letter-spacing:-.01em; color:var(--lynk); }
+.hero p { max-width:62ch; color:var(--mute); margin:0 0 12px; font-size:16px; }
+.flow { list-style:none; padding:0; margin:24px 0 0; display:flex; flex-wrap:wrap; gap:6px; counter-reset:f; }
+.flow li { counter-increment:f; font-size:13px; padding:6px 10px 6px 8px; border:1px solid var(--line); border-radius:999px; }
+.flow li::before { content:counter(f); font:500 11px var(--mono); color:var(--lynk); margin-right:6px; }
+.sec-h { font:500 11px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 16px; }
+.rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:0; }
+.rules div { background:var(--bg); padding:16px 18px; } .rules dt { font-weight:600; margin-bottom:4px; } .rules dd { margin:0; color:var(--mute); font-size:14px; }
+.script header { display:grid; gap:6px; margin-bottom:18px; }
+.num { font:500 12px var(--mono); color:var(--lynk); letter-spacing:.04em; }
+.script h2 { font:600 clamp(30px,4vw,44px)/1 var(--display); font-variation-settings:"opsz" 32; letter-spacing:-.035em; margin:0; text-wrap:balance; }
+.kind { margin:0; color:var(--mute); }
+.meta { display:flex; flex-wrap:wrap; gap:28px; margin:10px 0 0; }
+.meta dt { font:500 10.5px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--mute); } .meta dd { margin:2px 0 0; font:500 18px var(--mono); font-variant-numeric:tabular-nums; }
+.idea { font:400 21px/1.4 var(--serif); max-width:60ch; margin:0 0 12px; }
+.borrows { font-size:14px; color:var(--mute); max-width:75ch; margin:0 0 22px; } .borrows b { color:var(--fg); font-weight:600; margin-right:6px; }
+.beats { border-top:1px solid var(--line); }
+.beat { display:grid; grid-template-columns:92px minmax(0,1fr) minmax(0,1.15fr); gap:20px; padding:14px 0; border-bottom:1px solid var(--line); }
+.beat.head { font:500 10.5px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--mute); padding:10px 0; }
+.t span { display:block; font:500 14px var(--mono); font-variant-numeric:tabular-nums; } .t em { font-style:normal; font-size:12px; color:var(--lynk); }
+.pic { color:var(--mute); font-size:14px; }
+.aud p { margin:0 0 6px; } .aud p:last-child { margin:0; }
+.who { font:600 10.5px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--lynk); margin-right:4px; }
+.cue { font-style:italic; color:var(--mute); }
+.read { margin-top:18px; border:1px solid var(--line); border-radius:10px; padding:4px 18px; }
+.read summary { cursor:pointer; font-weight:600; padding:10px 0; } .read p { margin:0 0 6px; } .read p:last-child { margin-bottom:14px; } .read b { font:600 11px var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--lynk); margin-right:6px; }
+.note { margin:14px 0 0; font-size:14px; color:var(--mute); }
+.pick { background:var(--panel); border-radius:12px; padding:22px 24px; }
+.pick p { margin:0 0 10px; max-width:70ch; } .pick p:last-child { margin:0; }
+.vids { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.vid { margin:0; } .vid video { width:100%; max-width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; display:block; }
+.vid figcaption { font-size:14px; margin-top:10px; } .vid figcaption span { display:block; color:var(--mute); margin-top:4px; }
+ol.q { margin:0; padding-left:20px; display:grid; gap:8px; max-width:70ch; }
+a:focus-visible { outline:2px solid var(--lynk); outline-offset:2px; }
+@media (max-width:860px) {
+  .wrap { grid-template-columns:minmax(0,1fr); gap:32px; padding-block:28px 64px; }
+  nav { position:static; }
+  .beat { grid-template-columns:minmax(0,1fr); gap:6px; } .beat.head { display:none; }
+  .t { display:flex; gap:10px; align-items:baseline; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; } }
+html { scroll-behavior:smooth; }
+</style>
+<div class="wrap">
+<nav aria-label="Scripts"><p class="lbl">Scripts</p><a href="#hire-ten"><span>1</span>So you want to hire ten?<small>30 s</small></a><a href="#level"><span>2</span>The level of your team<small>51 s</small></a><a href="#which-outage"><span>3</span>Which outage?<small>30 s</small></a><a href="#hey-lynk"><span>4</span>hey lynk<small>35 s</small></a><div class="sep"></div>
+<a href="#pick"><span>→</span>My pick<small></small></a><a href="#rules"><span>→</span>How it'll be cut<small></small></a><a href="#earlier"><span>→</span>Cuts so far<small></small></a><a href="#questions"><span>→</span>Questions<small></small></a></nav>
+<main>
+<section class="hero">
+<h1>Four ways to launch <i>Lynk.</i></h1>
+<p>Four scripts for the mylynk.ai launch film, written for founders scaling to $10M ARR. Two are 30-second cuts with the hook inside five seconds. One is the full problem-to-pitch story. One has no voiceover at all.</p>
+<p>All four stick to the product as it works today, and stop when Lynk hands the founder the shortlist:</p>
+<ol class="flow"><li>Paste your website</li><li>Lynk learns the company</li><li>Name the role</li><li>Reads and ranks every candidate</li><li>Shortlists a few</li><li>Calls each one</li><li>Sends you who held up</li></ol>
+</section>
+<section class="script" id="hire-ten">
+<header><span class="num">Script 1</span><h2>So you want to hire ten?</h2>
+<p class="kind">Short · founder-facing · AlgoExpert structure</p>
+<dl class="meta"><div><dt>Length</dt><dd>30 s</dd></div><div><dt>Hook lands</dt><dd>2 s</dd></div><div><dt>Spoken words</dt><dd>87</dd></div></dl></header>
+<p class="idea">The AlgoExpert ad, aimed at founders. One deadpan question, then a rapid verb chain that walks the whole product in seven seconds, a red-to-green payoff, and a closing line that echoes the opening question.</p>
+<p class="borrows"><b>Borrowed from the references</b> AlgoExpert: second-person hook in 2 s, one cut per verb (~1 s), repeated framing for the failures, deadpan face as the turn, loop-close ending. Text lives inside the product UI, never as captions.</p>
+<div class="beats"><div class="beat head"><div>Time</div><div>Picture</div><div>Audio</div></div><div class="beat"><div class="t"><span>0:00</span><em>Hook</em></div>
+<div class="pic">Founder to camera, plain pale wall, deadpan. Static.</div><div class="aud"><p><b class="who">Founder</b> <span>So you want to hire ten engineers by March?</span></p></div></div><div class="beat"><div class="t"><span>0:02</span></div>
+<div class="pic">Browser. Types mylynk.ai, pastes their company URL.</div><div class="aud"><p><b class="who">VO</b> <span>Go to mylynk. Paste your website.</span></p></div></div><div class="beat"><div class="t"><span>0:04</span><em>Verb chain</em></div>
+<div class="pic">One cut per verb, ~1 s each: company card builds from the URL → role chip typed → candidate stack fans out → cards re-rank → top six lift → phone rings.</div><div class="aud"><p><b class="who">VO</b> <span>Lynk learns your company. Name the role. It reads every candidate. Ranks them. Picks the few. Calls each one.</span></p></div></div><div class="beat"><div class="t"><span>0:10</span></div>
+<div class="pic">Lynk&#x27;s call screen. Same framing twice. Both end on a red ✗.</div><div class="aud"><p><b class="who">VO</b> <span>Says they&#x27;re a 10x? Lynk asks how. Says they scaled payments? Lynk asks to what.</span></p><p><b class="who">Candidate</b> <span>Uh… a lot?</span></p></div></div><div class="beat"><div class="t"><span>0:17</span><em>Turn</em></div>
+<div class="pic">Back to the founder&#x27;s deadpan face.</div><div class="aud"><p><b class="who">VO</b> <span>Can&#x27;t defend it? Doesn&#x27;t reach you.</span></p></div></div><div class="beat"><div class="t"><span>0:19</span><em>Payoff</em></div>
+<div class="pic">Lynk (the blob) gives one tiny nod. Report card flips red to green: Claims made · Held up · Still open.</div><div class="aud"><p><b class="who">VO</b> <span>Can? You get them, with a note on every claim that held up.</span></p></div></div><div class="beat"><div class="t"><span>0:25</span><em>Pitch</em></div>
+<div class="pic">mylynk.ai wordmark, Lynk blinks.</div><div class="aud"><p><b class="who">VO</b> <span>mylynk. The AI-native recruitment agency.</span></p></div></div><div class="beat"><div class="t"><span>0:28</span><em>Loop close</em></div>
+<div class="pic">Founder, same framing as 0:00.</div><div class="aud"><p><b class="who">Founder</b> <span>So. Still want to hire ten by March? Tell Lynk.</span></p></div></div></div>
+<details class="read"><summary>Clean read</summary><p><b>Founder</b> So you want to hire ten engineers by March?</p><p><b>VO</b> Go to mylynk. Paste your website.</p><p><b>VO</b> Lynk learns your company. Name the role. It reads every candidate. Ranks them. Picks the few. Calls each one.</p><p><b>VO</b> Says they&#x27;re a 10x? Lynk asks how. Says they scaled payments? Lynk asks to what.</p><p><b>Candidate</b> Uh… a lot?</p><p><b>VO</b> Can&#x27;t defend it? Doesn&#x27;t reach you.</p><p><b>VO</b> Can? You get them, with a note on every claim that held up.</p><p><b>VO</b> mylynk. The AI-native recruitment agency.</p><p><b>Founder</b> So. Still want to hire ten by March? Tell Lynk.</p></details>
+<p class="note">Cut-down for paid social. Works without sound if the UI carries the verbs.</p>
+</section><section class="script" id="level">
+<header><span class="num">Script 2</span><h2>The level of your team</h2>
+<p class="kind">Hero · founder-facing · problem → agitate → solution → pitch</p>
+<dl class="meta"><div><dt>Length</dt><dd>51 s</dd></div><div><dt>Hook lands</dt><dd>3 s</dd></div><div><dt>Spoken words</dt><dd>133</dd></div></dl></header>
+<p class="idea">The full story for founders. Name the pain fast, twist the knife with one real moment (the hire who can&#x27;t explain their own resume), then show the four steps and end on a single ask.</p>
+<p class="borrows"><b>Borrowed from the references</b> OSlash/Prism: comic resume gags as the pile-up. tal: one beat of silence before the reveal. AlgoExpert: the repeated-framing call chain inside the solution. Apple: one idea per shot, supers only on the spoken word.</p>
+<div class="beats"><div class="beat head"><div>Time</div><div>Picture</div><div>Audio</div></div><div class="beat"><div class="t"><span>0:00</span><em>Hook</em></div>
+<div class="pic">Black. A notification: &#x27;Congrats on the round 🎉&#x27;. A second slides under it: &#x27;Board: 10 engineers by March.&#x27;</div><div class="aud"><p><b class="who">VO</b> <span>You raised. Now you need ten engineers. By March.</span></p></div></div><div class="beat"><div class="t"><span>0:03</span><em>Problem</em></div>
+<div class="pic">Fast cuts, ~1 s: job post goes live → inbox 400+ → resume gags as supers: &#x27;Proficient in ChatGPT&#x27; · &#x27;Notice: 90 days&#x27; · &#x27;Basically a 10x&#x27;.</div><div class="aud"><p><b class="who">VO</b> <span>So you post the role. Four hundred applications. Every one says senior. Every one says ten x. You take forty calls a week.</span></p></div></div><div class="beat"><div class="t"><span>0:11</span><em>Agitate</em></div>
+<div class="pic">Founder on a call. Candidate: &#x27;The… which outage?&#x27; Founder alone at night; slow pull-out through the glass.</div><div class="aud"><p><b class="who">VO</b> <span>And the one you finally hire can&#x27;t explain the system on their own resume. You don&#x27;t rise to your plan. You fall to the level of your team.</span></p></div></div><div class="beat"><div class="t"><span>0:21</span><em>Turn</em></div>
+<div class="pic">Music drops to near-silence for 0.6 s. Lynk peeks over the laptop and blinks.</div><div class="aud"><p><b class="who">VO</b> <span>Unless someone checks first.</span></p></div></div><div class="beat"><div class="t"><span>0:23</span><em>Solution</em></div>
+<div class="pic">Founder pastes the company URL → context cards build (product, stage, stack). Types the role in plain words. Counter spins through candidates; cards rank.</div><div class="aud"><p><b class="who">VO</b> <span>Send mylynk your website. Lynk learns what you build. Tell it the role, in plain words. It reads every candidate, ranks them, picks the few…</span></p></div></div><div class="beat"><div class="t"><span>0:34</span></div>
+<div class="pic">Lynk&#x27;s call screen, same framing twice: red ✗, then green ✓.</div><div class="aud"><p><b class="who">VO</b> <span>…and calls each one. Claims ten x? Lynk asks how. Led the migration? Lynk asks what broke.</span></p></div></div><div class="beat"><div class="t"><span>0:40</span><em>Pitch</em></div>
+<div class="pic">Three shortlist cards land on the founder&#x27;s screen, each with its report: Claims made · Held up · Still open.</div><div class="aud"><p><b class="who">VO</b> <span>Only the ones who can defend their resume reach you.</span></p></div></div><div class="beat"><div class="t"><span>0:44</span><em>CTA</em></div>
+<div class="pic">End card: Lynk, mylynk.ai. Super: Hire what holds up.</div><div class="aud"><p><b class="who">VO</b> <span>mylynk. The AI-native recruitment agency. Bring us one open role.</span></p></div></div><div class="beat"><div class="t"><span>0:49</span><em>Stinger</em></div>
+<div class="pic">The 10x candidate&#x27;s call tile pops up over the end card.</div><div class="aud"><p><b class="who">Candidate</b> <span>Hey… can I redo that call?</span></p></div></div></div>
+<details class="read"><summary>Clean read</summary><p><b>VO</b> You raised. Now you need ten engineers. By March.</p><p><b>VO</b> So you post the role. Four hundred applications. Every one says senior. Every one says ten x. You take forty calls a week.</p><p><b>VO</b> And the one you finally hire can&#x27;t explain the system on their own resume. You don&#x27;t rise to your plan. You fall to the level of your team.</p><p><b>VO</b> Unless someone checks first.</p><p><b>VO</b> Send mylynk your website. Lynk learns what you build. Tell it the role, in plain words. It reads every candidate, ranks them, picks the few…</p><p><b>VO</b> …and calls each one. Claims ten x? Lynk asks how. Led the migration? Lynk asks what broke.</p><p><b>VO</b> Only the ones who can defend their resume reach you.</p><p><b>VO</b> mylynk. The AI-native recruitment agency. Bring us one open role.</p><p><b>Candidate</b> Hey… can I redo that call?</p></details>
+<p class="note">Replaces v6. Carries over its best bits (the gags, the thesis line, the stinger) and drops the slow Zoom-gallery opening.</p>
+</section><section class="script" id="which-outage">
+<header><span class="num">Script 3</span><h2>Which outage?</h2>
+<p class="kind">Short · founder-facing · cold open on the product</p>
+<dl class="meta"><div><dt>Length</dt><dd>30 s</dd></div><div><dt>Hook lands</dt><dd>3 s</dd></div><div><dt>Spoken words</dt><dd>80</dd></div></dl></header>
+<p class="idea">Open on the funniest true moment in the product: Lynk catching a padded resume mid-call. The laugh is the hook, the rest explains it.</p>
+<p class="borrows"><b>Borrowed from the references</b> Prism: the product doing its job as the opening shot. AlgoExpert: three calls in identical framing, red/green. v6: the stinger.</p>
+<div class="beats"><div class="beat head"><div>Time</div><div>Picture</div><div>Audio</div></div><div class="beat"><div class="t"><span>0:00</span><em>Hook</em></div>
+<div class="pic">Lynk&#x27;s call screen: waveform on the left, a confident candidate on the right.</div><div class="aud"><p><b class="who">Lynk</b> <span>Walk me through the outage you fixed.</span></p><p><b class="who">Candidate</b> <span>The… which outage?</span></p></div></div><div class="beat"><div class="t"><span>0:03</span></div>
+<div class="pic">Hard cut to black. Supers word by word on the VO.</div><div class="aud"><p><b class="who">VO</b> <span>Every resume says senior. Lynk calls to check.</span></p></div></div><div class="beat"><div class="t"><span>0:06</span></div>
+<div class="pic">Company URL pasted → context card. Role typed. Candidate cards rank.</div><div class="aud"><p><b class="who">VO</b> <span>Paste your website. Name the role. Lynk reads every candidate, ranks them, and calls the best few.</span></p></div></div><div class="beat"><div class="t"><span>0:12</span><em>Proof</em></div>
+<div class="pic">Three calls, ~2.5 s each, identical framing: green, red, green.</div><div class="aud"><p><b class="who">Lynk</b> <span>Why Kafka over a queue?</span> <b class="who">C1</b> <span> Ordering. We replay events. ✓</span></p><p><b class="who">Lynk</b> <span>Which team did you lead?</span> <b class="who">C2</b> <span> …define lead? ✗</span></p><p><b class="who">Lynk</b> <span>Where did p99 land?</span> <b class="who">C3</b> <span> Ninety milliseconds. ✓</span></p></div></div><div class="beat"><div class="t"><span>0:20</span><em>Payoff</em></div>
+<div class="pic">The two green candidates&#x27; report cards slide to the founder.</div><div class="aud"><p><b class="who">VO</b> <span>You get the ones who held up. With the receipts.</span></p></div></div><div class="beat"><div class="t"><span>0:25</span><em>CTA</em></div>
+<div class="pic">End card.</div><div class="aud"><p><b class="who">VO</b> <span>mylynk. Hire what holds up.</span></p></div></div><div class="beat"><div class="t"><span>0:28</span><em>Stinger</em></div>
+<div class="pic">The first candidate again.</div><div class="aud"><p><b class="who">Candidate</b> <span>Can I… redo that call?</span></p></div></div></div>
+<details class="read"><summary>Clean read</summary><p><b>Lynk</b> Walk me through the outage you fixed.</p><p><b>Candidate</b> The… which outage?</p><p><b>VO</b> Every resume says senior. Lynk calls to check.</p><p><b>VO</b> Paste your website. Name the role. Lynk reads every candidate, ranks them, and calls the best few.</p><p><b>Lynk</b> Why Kafka over a queue? / C1: Ordering. We replay events. ✓</p><p><b>Lynk</b> Which team did you lead? / C2: …define lead? ✗</p><p><b>Lynk</b> Where did p99 land? / C3: Ninety milliseconds. ✓</p><p><b>VO</b> You get the ones who held up. With the receipts.</p><p><b>VO</b> mylynk. Hire what holds up.</p><p><b>Candidate</b> Can I… redo that call?</p></details>
+<p class="note">Shortest path to the product&#x27;s unique feature: an agent that calls and checks. The opening and the stinger are the same character, so the film closes on itself.</p>
+</section><section class="script" id="hey-lynk">
+<header><span class="num">Script 4</span><h2>hey lynk</h2>
+<p class="kind">No voiceover · chat-told · music only</p>
+<dl class="meta"><div><dt>Length</dt><dd>35 s</dd></div><div><dt>Hook lands</dt><dd>4 s</dd></div><div><dt>Spoken words</dt><dd>52</dd></div></dl></header>
+<p class="idea">The tal film&#x27;s language: the whole story told in a chat between the founder and Lynk, black and white until Lynk starts working, then colour. Lynk talks lowercase and a bit cheeky.</p>
+<p class="borrows"><b>Borrowed from the references</b> tal: no VO, phone close-ups with shallow focus, black and white as &#x27;the old way&#x27;, one silent beat before the payoff, outcome as proof, silent end card.</p>
+<div class="beats"><div class="beat head"><div>Time</div><div>Picture</div><div>Audio</div></div><div class="beat"><div class="t"><span>0:00</span><em>Hook</em></div>
+<div class="pic">Black and white. Founder at 2 a.m., laptop glow, 400 unread. Supers slam in on the beat: &#x27;412 applications.&#x27; → &#x27;0 hires.&#x27;</div><div class="aud"><p class="cue">music: low pulse</p></div></div><div class="beat"><div class="t"><span>0:04</span></div>
+<div class="pic">Phone close-up, shallow focus. Founder types.</div><div class="aud"><p><b class="who">Founder</b> <span>hey lynk</span></p><p><b class="who">Founder</b> <span>need 10 backend engineers by march 😭</span></p><p><b class="who">Lynk</b> <span>send me your website.</span></p></div></div><div class="beat"><div class="t"><span>0:09</span></div>
+<div class="pic">Founder pastes the URL. Older bubbles blur as new ones stack.</div><div class="aud"><p><b class="who">Lynk</b> <span>got it. payments infra, series A, bengaluru. who first?</span></p><p><b class="who">Founder</b> <span>senior platform eng. must have owned on-call.</span></p></div></div><div class="beat"><div class="t"><span>0:14</span><em>Turn</em></div>
+<div class="pic">Counter spins through candidates. Music cuts for 0.5 s.</div><div class="aud"><p><b class="who">Lynk</b> <span>reading everyone 👀</span></p></div></div><div class="beat"><div class="t"><span>0:16</span><em>Solution</em></div>
+<div class="pic">Colour floods in. Voice-note waveforms float up; claim cards: &#x27;basically a 10x&#x27; → couldn&#x27;t explain how ✗ · &#x27;cut p99 380 → 90 ms&#x27; → held up ✓.</div><div class="aud"><p><b class="who">Lynk</b> <span>called 12. asked them the hard stuff.</span></p></div></div><div class="beat"><div class="t"><span>0:22</span><em>Payoff</em></div>
+<div class="pic">Three ranked cards slide in: High match · High match · Worth a call.</div><div class="aud"><p><b class="who">Lynk</b> <span>5 defended every line. sending them over.</span></p></div></div><div class="beat"><div class="t"><span>0:27</span></div>
+<div class="pic">Lynk the blob bounces into the corner of the chat.</div><div class="aud"><p><b class="who">Founder</b> <span>wait. you called them?</span></p><p><b class="who">Lynk</b> <span>you were busy 🙂</span></p></div></div><div class="beat"><div class="t"><span>0:30</span><em>End</em></div>
+<div class="pic">Silent end card: Lynk, mylynk.ai, &#x27;The AI-native recruitment agency.&#x27; · &#x27;Bring us one open role.&#x27;</div><div class="aud"><p class="cue">music out</p></div></div></div>
+<details class="read"><summary>Clean read</summary><p><b>Founder</b> hey lynk</p><p><b>Founder</b> need 10 backend engineers by march 😭</p><p><b>Lynk</b> send me your website.</p><p><b>Lynk</b> got it. payments infra, series A, bengaluru. who first?</p><p><b>Founder</b> senior platform eng. must have owned on-call.</p><p><b>Lynk</b> reading everyone 👀</p><p><b>Lynk</b> called 12. asked them the hard stuff.</p><p><b>Lynk</b> 5 defended every line. sending them over.</p><p><b>Founder</b> wait. you called them?</p><p><b>Lynk</b> you were busy 🙂</p></details>
+<p class="note">Cheapest to produce and safest on mute (feeds, LinkedIn autoplay). The numbers in the chat are illustrative.</p>
+</section>
+<section id="pick"><p class="sec-h">My pick</p><div class="pick">
+<p><b>Make Script 2 the hero film.</b> It has the most story and the strongest close.</p>
+<p><b>Cut Script 1 from the same footage</b> for paid social. Script 4 is the cheapest fallback if time is short.</p>
+</div></section>
+<section id="rules"><p class="sec-h">How it'll be cut</p><dl class="rules"><div><dt>Type</dt><dd>Inter Display 600 for supers (tracking −3.5%, leading 0.95), with Instrument Serif italic on one accent word. Replaces the current font.</dd></div><div><dt>Voice pace</dt><dd>About 3.0–3.3 words a second. It feels close to 1.5×, but comes mostly from fewer words and pauses under 0.25 s. A literal 1.5× (~225 wpm) tires listeners.</dd></div><div><dt>Cuts</dt><dd>Average shot 1.5 s; about 1 s per clause in the verb chains. Hard cuts on the beat.</dd></div><div><dt>Text</dt><dd>A super appears only on the word being spoken, six words at most. Nothing on screen over silence except the end card.</dd></div><div><dt>Music</dt><dd>Three hits: the hook, the Lynk reveal (with half a second of near-silence before it), and the end card.</dd></div><div><dt>Build</dt><dd>three.js and HTML as before, no Blender. Lynk&#x27;s call screen and the claim cards become the hero UI.</dd></div></dl></section>
+<section id="earlier"><p class="sec-h">Cuts so far: v7 is the new pair, v6 and v5 for reference</p><div class="vids"><figure class="vid"><video controls preload="none" playsinline poster="v7_hero_poster.jpg" src="v7_hero.mp4"></video>
+<figcaption><b>v7 · Script 2</b> · 47.6 s · The level of your team<span>First cut of the hero film: problem, agitate, turn, product flow, CTA, stinger. New type (Inter + Instrument Serif), faster VO, no dead air.</span></figcaption></figure><figure class="vid"><video controls preload="none" playsinline poster="v7_cut30_poster.jpg" src="v7_cut30.mp4"></video>
+<figcaption><b>v7 · Script 1</b> · 30.0 s · So you want to hire ten?<span>The 30 s cut-down in the AlgoExpert shape: presenter hook, one cut per verb, two failed calls, payoff, loop close.</span></figcaption></figure><figure class="vid"><video controls preload="none" playsinline poster="v6_poster.jpg" src="v6.mp4"></video>
+<figcaption><b>v6</b> · 53.8 s · Things you hear after you raise<span>Zoom-call soundbites, callback ending, 1.2× pace. Feedback so far: script weak, dead air under random text, font cheap.</span></figcaption></figure><figure class="vid"><video controls preload="none" playsinline poster="v5_poster.jpg" src="v5.mp4"></video>
+<figcaption><b>v5</b> · 55.6 s · Same story, older ending<span>Before the callback ending and the speed-up.</span></figcaption></figure></div></section>
+<section id="questions"><p class="sec-h">Questions for review</p><ol class="q"><li>Which one script would you make first? Is there a second you&#x27;d cut down from it?</li><li>Is &#x27;Bring us one open role&#x27; the right ask, or should the film end on &#x27;Tell Lynk who you need&#x27;?</li><li>Is any line too cute, or too long to say in one breath?</li></ol>
+<p class="note">Numbers inside the scripts (412 applications, 12 calls, the latency figures) are placeholders, and 'send us your website' onboarding isn't on the site yet. Both need a yes from the mylynk team.</p></section>
+</main></div>

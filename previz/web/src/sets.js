@@ -245,6 +245,7 @@ export function buildTileSet() {
   T.cam = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 20);
   T.configure = (cfg) => {
     T.wall.material.color.set(cfg.wall || '#cbb89d');
+    T.wall.visible = !cfg.void;  // void: no wall, Lynk floats on scene.background
     for (const k in props) props[k].visible = (cfg.props || []).includes(k);
     const neon = (cfg.props || []).includes('neon');
     T.neonL.intensity = neon ? 3 : 0; T.neonL2.intensity = neon ? 2 : 0;

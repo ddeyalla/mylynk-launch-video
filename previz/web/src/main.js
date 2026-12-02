@@ -10,7 +10,9 @@ import { buildOffice, buildTileSet, buildVoid } from './sets.js';
 import { POSES, mixPose } from './lib.js';
 import { preloadHumans, AVATARS, IDLE } from './human.js';
 import { loadClips } from './mocap.js';
-import { SHOTS, TOTAL, CUES, SFX, SPEED } from './shots.js';
+// ?film=hero|cut30 loads a film from src/films/; no param plays the v6 animatic
+const FILM = new URLSearchParams(location.search).get('film');
+const { SHOTS, TOTAL, CUES, SFX, SPEED } = await import(FILM ? `./films/${FILM}.js` : './shots.js');
 
 const W = 1280, H = 720;
 const canvas = document.getElementById('gl');
@@ -26,7 +28,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 const hdr = async (f) => { const t = await new RGBELoader().loadAsync(`./assets/hdri/${f}.hdr`); t.mapping = THREE.EquirectangularReflectionMapping; const e = pmrem.fromEquirectangular(t).texture; t.dispose(); return e; };
 const [envRoom, envStudio] = await Promise.all([hdr('lythwood_lounge'), hdr('brown_photostudio_02')]);
 await preloadHumans([...new Set(Object.values(AVATARS).map((a) => a.url))]);
-const LIP = await (await fetch('./assets/lipsync.json')).json();
+const LIP = await (await fetch(`./assets/lipsync${FILM ? '_v7' : ''}.json`)).json();
 // CMU mocap: standing idle (40_10 wait for bus), seated idle (13_04), talking gestures (18_08 conversation)
 await loadClips({ idle: { url: './assets/mocap/40_10.bvh', start: 2, end: 50 }, sitIdle: { url: './assets/mocap/13_04.bvh', start: 3, end: 38 }, talk: { url: './assets/mocap/18_08.bvh', start: 1, end: 17 } });
 const O = buildOffice(), T = buildTileSet(), V = buildVoid();
@@ -136,10 +138,10 @@ function makeF(t) {
     if (p) {
       p.root.position.set(0, 0, 0); p.root.rotation.set(0, 0, 0);
       const talk = opts.talk ? 1 : 0, still = opts.still || !opts.talk;
-      const pose = { ...POSES.stand, lSh: [-0.2, 0, 0.12], rSh: [-0.2, 0, -0.12] };
+      const pose = { ...POSES.stand, lSh: [-0.2, 0, 0.12], rSh: [-0.2, 0, -0.12], ...(opts.pose || {}) };
       // motion comes from the mocap layer: idle, blended to talking gestures while this character speaks
       pose.moT = tt; pose.moTalk = still ? 0 : talkWeight(cfg.id, F.t / SPEED + (tt - F.t) / SPEED); pose.moW = still && opts.frozen ? 0 : 1;
-      pose.rEl = -0.35;
+      pose.rEl = opts.pose?.rEl ?? -0.35; pose.moArmW = opts.armW;
       p.pose(pose); face(p, cfg.id, F.t + (opts.tOff || 0), opts.frozen ? {} : F.speak);
       const hp = new THREE.Vector3(); (p.J.head || p.root).getWorldPosition(hp);
       const dist = opts.dist || 0.95;
@@ -223,7 +225,7 @@ window.PREVIZ = {
   },
 };
 await document.fonts.ready;
-await Promise.all(['600 40px Caveat', '700 40px Caveat', '400 20px Inter', '700 20px Inter'].map((f) => document.fonts.load(f)));
+await Promise.all(['600 40px Caveat', '700 40px Caveat', '400 20px Inter', '700 20px Inter', '600 40px Inter', 'italic 400 40px "Instrument Serif"', '400 40px "Instrument Serif"'].map((f) => document.fonts.load(f)));
 boardKey = ''; phoneKey = ''; resetOffice();
 renderAt(Number(new URLSearchParams(location.search).get('t') || 0));
 window.PREVIZ_READY = true;
