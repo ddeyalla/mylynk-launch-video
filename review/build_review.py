@@ -95,9 +95,11 @@ QUESTIONS = [
     "Is any line too cute, or too long to say in one breath?",
 ]
 
+FILMS = {  # rendered cut shown under its script
+    "level": ("v7_hero.mp4", "v7_hero_poster.jpg", "v7 · 47.6 s", "First cut: problem, agitate, turn, product flow, CTA, stinger. New type (Inter + Instrument Serif), faster VO, no dead air."),
+    "hire-ten": ("v7_cut30.mp4", "v7_cut30_poster.jpg", "v7 · 30.0 s", "Cut-down in the AlgoExpert shape: presenter hook, one cut per verb, two failed calls, payoff, loop close."),
+}
 VIDEOS = [
-    ("v7 · Script 2", "v7_hero.mp4", "v7_hero_poster.jpg", "47.6 s", "The level of your team", "First cut of the hero film: problem, agitate, turn, product flow, CTA, stinger. New type (Inter + Instrument Serif), faster VO, no dead air."),
-    ("v7 · Script 1", "v7_cut30.mp4", "v7_cut30_poster.jpg", "30.0 s", "So you want to hire ten?", "The 30 s cut-down in the AlgoExpert shape: presenter hook, one cut per verb, two failed calls, payoff, loop close."),
     ("v6", "v6.mp4", "v6_poster.jpg", "53.8 s", "Things you hear after you raise", "Zoom-call soundbites, callback ending, 1.2× pace. Feedback so far: script weak, dead air under random text, font cheap."),
     ("v5", "v5.mp4", "v5_poster.jpg", "55.6 s", "Same story, older ending", "Before the callback ending and the speed-up."),
 ]
@@ -150,7 +152,15 @@ def script_html(s):
 <div class="beats"><div class="beat head"><div>Time</div><div>Picture</div><div>Audio</div></div>{''.join(rows)}</div>
 <details class="read"><summary>Clean read</summary>{''.join(read) or '<p>No voiceover. Chat and music only.</p>'}</details>
 <p class="note">{E(s['notes'])}</p>
+{film(s['id'])}
 </section>"""
+
+
+def film(sid):
+    if sid not in FILMS: return ""
+    f, p, d, c = FILMS[sid]
+    return f"""<figure class="vid film"><p class="sec-h">Watch the cut</p><video controls preload="none" playsinline poster="{p}" src="{f}"></video>
+<figcaption><b>{d}</b><span>{E(c)}</span></figcaption></figure>"""
 
 
 def page():
@@ -215,6 +225,7 @@ main {{ min-width:0; display:grid; gap:72px; }}
 .pick p {{ margin:0 0 10px; max-width:70ch; }} .pick p:last-child {{ margin:0; }}
 .vids {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }}
 .vid {{ margin:0; }} .vid video {{ width:100%; max-width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; display:block; }}
+.film {{ margin-top:28px; }} .film .sec-h {{ margin-bottom:12px; }}
 .vid figcaption {{ font-size:14px; margin-top:10px; }} .vid figcaption span {{ display:block; color:var(--mute); margin-top:4px; }}
 ol.q {{ margin:0; padding-left:20px; display:grid; gap:8px; max-width:70ch; }}
 a:focus-visible {{ outline:2px solid var(--lynk); outline-offset:2px; }}
@@ -229,7 +240,7 @@ html {{ scroll-behavior:smooth; }}
 </style>
 <div class="wrap">
 <nav aria-label="Scripts"><p class="lbl">Scripts</p>{nav}<div class="sep"></div>
-<a href="#pick"><span>→</span>My pick<small></small></a><a href="#rules"><span>→</span>How it'll be cut<small></small></a><a href="#earlier"><span>→</span>Cuts so far<small></small></a><a href="#questions"><span>→</span>Questions<small></small></a></nav>
+<a href="#pick"><span>→</span>My pick<small></small></a><a href="#rules"><span>→</span>How it'll be cut<small></small></a><a href="#earlier"><span>→</span>Earlier cuts<small></small></a><a href="#questions"><span>→</span>Questions<small></small></a></nav>
 <main>
 <section class="hero">
 <h1>Four ways to launch <i>Lynk.</i></h1>
@@ -243,7 +254,7 @@ html {{ scroll-behavior:smooth; }}
 <p><b>Cut Script 1 from the same footage</b> for paid social. Script 4 is the cheapest fallback if time is short.</p>
 </div></section>
 <section id="rules"><p class="sec-h">How it'll be cut</p><dl class="rules">{rules}</dl></section>
-<section id="earlier"><p class="sec-h">Cuts so far: v7 is the new pair, v6 and v5 for reference</p><div class="vids">{vids}</div></section>
+<section id="earlier"><p class="sec-h">Earlier cuts, for reference</p><div class="vids">{vids}</div></section>
 <section id="questions"><p class="sec-h">Questions for review</p><ol class="q">{qs}</ol>
 <p class="note">Numbers inside the scripts (412 applications, 12 calls, the latency figures) are placeholders, and 'send us your website' onboarding isn't on the site yet. Both need a yes from the mylynk team.</p></section>
 </main></div>

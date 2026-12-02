@@ -53,6 +53,7 @@ main { min-width:0; display:grid; gap:72px; }
 .pick p { margin:0 0 10px; max-width:70ch; } .pick p:last-child { margin:0; }
 .vids { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
 .vid { margin:0; } .vid video { width:100%; max-width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; display:block; }
+.film { margin-top:28px; } .film .sec-h { margin-bottom:12px; }
 .vid figcaption { font-size:14px; margin-top:10px; } .vid figcaption span { display:block; color:var(--mute); margin-top:4px; }
 ol.q { margin:0; padding-left:20px; display:grid; gap:8px; max-width:70ch; }
 a:focus-visible { outline:2px solid var(--lynk); outline-offset:2px; }
@@ -67,7 +68,7 @@ html { scroll-behavior:smooth; }
 </style>
 <div class="wrap">
 <nav aria-label="Scripts"><p class="lbl">Scripts</p><a href="#hire-ten"><span>1</span>So you want to hire ten?<small>30 s</small></a><a href="#level"><span>2</span>The level of your team<small>51 s</small></a><a href="#which-outage"><span>3</span>Which outage?<small>30 s</small></a><a href="#hey-lynk"><span>4</span>hey lynk<small>35 s</small></a><div class="sep"></div>
-<a href="#pick"><span>→</span>My pick<small></small></a><a href="#rules"><span>→</span>How it'll be cut<small></small></a><a href="#earlier"><span>→</span>Cuts so far<small></small></a><a href="#questions"><span>→</span>Questions<small></small></a></nav>
+<a href="#pick"><span>→</span>My pick<small></small></a><a href="#rules"><span>→</span>How it'll be cut<small></small></a><a href="#earlier"><span>→</span>Earlier cuts<small></small></a><a href="#questions"><span>→</span>Questions<small></small></a></nav>
 <main>
 <section class="hero">
 <h1>Four ways to launch <i>Lynk.</i></h1>
@@ -92,6 +93,8 @@ html { scroll-behavior:smooth; }
 <div class="pic">Founder, same framing as 0:00.</div><div class="aud"><p><b class="who">Founder</b> <span>So. Still want to hire ten by March? Tell Lynk.</span></p></div></div></div>
 <details class="read"><summary>Clean read</summary><p><b>Founder</b> So you want to hire ten engineers by March?</p><p><b>VO</b> Go to mylynk. Paste your website.</p><p><b>VO</b> Lynk learns your company. Name the role. It reads every candidate. Ranks them. Picks the few. Calls each one.</p><p><b>VO</b> Says they&#x27;re a 10x? Lynk asks how. Says they scaled payments? Lynk asks to what.</p><p><b>Candidate</b> Uh… a lot?</p><p><b>VO</b> Can&#x27;t defend it? Doesn&#x27;t reach you.</p><p><b>VO</b> Can? You get them, with a note on every claim that held up.</p><p><b>VO</b> mylynk. The AI-native recruitment agency.</p><p><b>Founder</b> So. Still want to hire ten by March? Tell Lynk.</p></details>
 <p class="note">Cut-down for paid social. Works without sound if the UI carries the verbs.</p>
+<figure class="vid film"><p class="sec-h">Watch the cut</p><video controls preload="none" playsinline poster="v7_cut30_poster.jpg" src="v7_cut30.mp4"></video>
+<figcaption><b>v7 · 30.0 s</b><span>Cut-down in the AlgoExpert shape: presenter hook, one cut per verb, two failed calls, payoff, loop close.</span></figcaption></figure>
 </section><section class="script" id="level">
 <header><span class="num">Script 2</span><h2>The level of your team</h2>
 <p class="kind">Hero · founder-facing · problem → agitate → solution → pitch</p>
@@ -110,6 +113,8 @@ html { scroll-behavior:smooth; }
 <div class="pic">The 10x candidate&#x27;s call tile pops up over the end card.</div><div class="aud"><p><b class="who">Candidate</b> <span>Hey… can I redo that call?</span></p></div></div></div>
 <details class="read"><summary>Clean read</summary><p><b>VO</b> You raised. Now you need ten engineers. By March.</p><p><b>VO</b> So you post the role. Four hundred applications. Every one says senior. Every one says ten x. You take forty calls a week.</p><p><b>VO</b> And the one you finally hire can&#x27;t explain the system on their own resume. You don&#x27;t rise to your plan. You fall to the level of your team.</p><p><b>VO</b> Unless someone checks first.</p><p><b>VO</b> Send mylynk your website. Lynk learns what you build. Tell it the role, in plain words. It reads every candidate, ranks them, picks the few…</p><p><b>VO</b> …and calls each one. Claims ten x? Lynk asks how. Led the migration? Lynk asks what broke.</p><p><b>VO</b> Only the ones who can defend their resume reach you.</p><p><b>VO</b> mylynk. The AI-native recruitment agency. Bring us one open role.</p><p><b>Candidate</b> Hey… can I redo that call?</p></details>
 <p class="note">Replaces v6. Carries over its best bits (the gags, the thesis line, the stinger) and drops the slow Zoom-gallery opening.</p>
+<figure class="vid film"><p class="sec-h">Watch the cut</p><video controls preload="none" playsinline poster="v7_hero_poster.jpg" src="v7_hero.mp4"></video>
+<figcaption><b>v7 · 47.6 s</b><span>First cut: problem, agitate, turn, product flow, CTA, stinger. New type (Inter + Instrument Serif), faster VO, no dead air.</span></figcaption></figure>
 </section><section class="script" id="which-outage">
 <header><span class="num">Script 3</span><h2>Which outage?</h2>
 <p class="kind">Short · founder-facing · cold open on the product</p>
@@ -126,6 +131,7 @@ html { scroll-behavior:smooth; }
 <div class="pic">The first candidate again.</div><div class="aud"><p><b class="who">Candidate</b> <span>Can I… redo that call?</span></p></div></div></div>
 <details class="read"><summary>Clean read</summary><p><b>Lynk</b> Walk me through the outage you fixed.</p><p><b>Candidate</b> The… which outage?</p><p><b>VO</b> Every resume says senior. Lynk calls to check.</p><p><b>VO</b> Paste your website. Name the role. Lynk reads every candidate, ranks them, and calls the best few.</p><p><b>Lynk</b> Why Kafka over a queue? / C1: Ordering. We replay events. ✓</p><p><b>Lynk</b> Which team did you lead? / C2: …define lead? ✗</p><p><b>Lynk</b> Where did p99 land? / C3: Ninety milliseconds. ✓</p><p><b>VO</b> You get the ones who held up. With the receipts.</p><p><b>VO</b> mylynk. Hire what holds up.</p><p><b>Candidate</b> Can I… redo that call?</p></details>
 <p class="note">Shortest path to the product&#x27;s unique feature: an agent that calls and checks. The opening and the stinger are the same character, so the film closes on itself.</p>
+
 </section><section class="script" id="hey-lynk">
 <header><span class="num">Script 4</span><h2>hey lynk</h2>
 <p class="kind">No voiceover · chat-told · music only</p>
@@ -143,15 +149,14 @@ html { scroll-behavior:smooth; }
 <div class="pic">Silent end card: Lynk, mylynk.ai, &#x27;The AI-native recruitment agency.&#x27; · &#x27;Bring us one open role.&#x27;</div><div class="aud"><p class="cue">music out</p></div></div></div>
 <details class="read"><summary>Clean read</summary><p><b>Founder</b> hey lynk</p><p><b>Founder</b> need 10 backend engineers by march 😭</p><p><b>Lynk</b> send me your website.</p><p><b>Lynk</b> got it. payments infra, series A, bengaluru. who first?</p><p><b>Founder</b> senior platform eng. must have owned on-call.</p><p><b>Lynk</b> reading everyone 👀</p><p><b>Lynk</b> called 12. asked them the hard stuff.</p><p><b>Lynk</b> 5 defended every line. sending them over.</p><p><b>Founder</b> wait. you called them?</p><p><b>Lynk</b> you were busy 🙂</p></details>
 <p class="note">Cheapest to produce and safest on mute (feeds, LinkedIn autoplay). The numbers in the chat are illustrative.</p>
+
 </section>
 <section id="pick"><p class="sec-h">My pick</p><div class="pick">
 <p><b>Make Script 2 the hero film.</b> It has the most story and the strongest close.</p>
 <p><b>Cut Script 1 from the same footage</b> for paid social. Script 4 is the cheapest fallback if time is short.</p>
 </div></section>
 <section id="rules"><p class="sec-h">How it'll be cut</p><dl class="rules"><div><dt>Type</dt><dd>Inter Display 600 for supers (tracking −3.5%, leading 0.95), with Instrument Serif italic on one accent word. Replaces the current font.</dd></div><div><dt>Voice pace</dt><dd>About 3.0–3.3 words a second. It feels close to 1.5×, but comes mostly from fewer words and pauses under 0.25 s. A literal 1.5× (~225 wpm) tires listeners.</dd></div><div><dt>Cuts</dt><dd>Average shot 1.5 s; about 1 s per clause in the verb chains. Hard cuts on the beat.</dd></div><div><dt>Text</dt><dd>A super appears only on the word being spoken, six words at most. Nothing on screen over silence except the end card.</dd></div><div><dt>Music</dt><dd>Three hits: the hook, the Lynk reveal (with half a second of near-silence before it), and the end card.</dd></div><div><dt>Build</dt><dd>three.js and HTML as before, no Blender. Lynk&#x27;s call screen and the claim cards become the hero UI.</dd></div></dl></section>
-<section id="earlier"><p class="sec-h">Cuts so far: v7 is the new pair, v6 and v5 for reference</p><div class="vids"><figure class="vid"><video controls preload="none" playsinline poster="v7_hero_poster.jpg" src="v7_hero.mp4"></video>
-<figcaption><b>v7 · Script 2</b> · 47.6 s · The level of your team<span>First cut of the hero film: problem, agitate, turn, product flow, CTA, stinger. New type (Inter + Instrument Serif), faster VO, no dead air.</span></figcaption></figure><figure class="vid"><video controls preload="none" playsinline poster="v7_cut30_poster.jpg" src="v7_cut30.mp4"></video>
-<figcaption><b>v7 · Script 1</b> · 30.0 s · So you want to hire ten?<span>The 30 s cut-down in the AlgoExpert shape: presenter hook, one cut per verb, two failed calls, payoff, loop close.</span></figcaption></figure><figure class="vid"><video controls preload="none" playsinline poster="v6_poster.jpg" src="v6.mp4"></video>
+<section id="earlier"><p class="sec-h">Earlier cuts, for reference</p><div class="vids"><figure class="vid"><video controls preload="none" playsinline poster="v6_poster.jpg" src="v6.mp4"></video>
 <figcaption><b>v6</b> · 53.8 s · Things you hear after you raise<span>Zoom-call soundbites, callback ending, 1.2× pace. Feedback so far: script weak, dead air under random text, font cheap.</span></figcaption></figure><figure class="vid"><video controls preload="none" playsinline poster="v5_poster.jpg" src="v5.mp4"></video>
 <figcaption><b>v5</b> · 55.6 s · Same story, older ending<span>Before the callback ending and the speed-up.</span></figcaption></figure></div></section>
 <section id="questions"><p class="sec-h">Questions for review</p><ol class="q"><li>Which one script would you make first? Is there a second you&#x27;d cut down from it?</li><li>Is &#x27;Bring us one open role&#x27; the right ask, or should the film end on &#x27;Tell Lynk who you need&#x27;?</li><li>Is any line too cute, or too long to say in one breath?</li></ol>
